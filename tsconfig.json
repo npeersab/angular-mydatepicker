@@ -19,10 +19,10 @@
       "dom"
     ],
     "paths": {
-      "angular-mydatepicker": [
+      "@npeersab/angular-mydatepicker": [
         "dist/angular-mydatepicker"
       ],
-      "angular-mydatepicker/*": [
+      "@npeersab/angular-mydatepicker/*": [
         "dist/angular-mydatepicker/*"
       ]
     }

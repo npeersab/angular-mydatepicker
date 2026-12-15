@@ -854,3 +854,15 @@
 
 * Added support to ordinal dates.
 
+# 0.12.0 (2026-12-14)
+
+### Bug Fixes
+
+* none
+
+### Features
+
+* Updated the library to Angular 8. Note: Angular 8 requires an explicit `static` flag on `@ViewChild`/`@ContentChild` queries - see the Angular 8 static query migration guide.
+* The published package now declares `peerDependencies` on `@angular/core`, `@angular/common` and `@angular/forms` (`^8.0.0`).
+* The package is published as `@npeersab/angular-mydatepicker`.
+

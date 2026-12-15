@@ -1,6 +1,6 @@
 {
-  "name": "angular-mydatepicker",
-  "version": "0.11.5",
+  "name": "@npeersab/angular-mydatepicker",
+  "version": "0.12.0",
   "description": "Angular datepicker and date range picker",
   "homepage": "https://kekeh.github.io/angular-mydatepicker/",
   "keywords": [
@@ -13,5 +13,10 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/kekeh/angular-mydatepicker.git"
+  },
+  "peerDependencies": {
+    "@angular/common": "^8.0.0",
+    "@angular/core": "^8.0.0",
+    "@angular/forms": "^8.0.0"
   }
 }
