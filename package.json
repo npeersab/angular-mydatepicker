@@ -2,17 +2,20 @@
   "name": "angular-mydatepicker-example",
   "version": "0.12.0",
   "description": "Angular datepicker and date range picker",
-  "homepage": "https://kekeh.github.io/angular-mydatepicker/",
+  "homepage": "https://npeersab.github.io/angular-mydatepicker/",
   "keywords": [
     "Angular",
     "datepicker",
     "date range picker"
   ],
-  "author": "kekeh",
+  "author": "Noor Peersab",
+  "contributors": [
+    "kekeh <kea789@outlook.com>"
+  ],
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/kekeh/angular-mydatepicker.git"
+    "url": "https://github.com/npeersab/angular-mydatepicker.git"
   },
   "scripts": {
     "ng": "ng",
