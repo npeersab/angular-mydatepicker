@@ -57,7 +57,7 @@ Online demo is [here](https://npeersab.github.io/angular-mydatepicker/) (Angular
   * 50 [options](https://github.com/kekeh/angular-mydatepicker#options-attribute)
     * change value of any option dynamically
 * well tested
-  * coverage [report](https://codecov.io/gh/kekeh/angular-mydatepicker)
+  * coverage [report](https://codecov.io/gh/npeersab/angular-mydatepicker)
   * most of the codes are from the existing libraries which are widely used
 
 
