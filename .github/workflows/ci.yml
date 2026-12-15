@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Set Chrome binary for Karma
+        run: echo "CHROME_BIN=$(which google-chrome)" >> "$GITHUB_ENV"
+
+      - name: Run library tests
+        run: npm run test-lib
+        env:
+          # webpack 4's md4 hash fails on OpenSSL 3 without this (same as local dev)
+          NODE_OPTIONS: --openssl-legacy-provider
+
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v5
+        with:
+          files: test-output/angular-mydatepicker/coverage-final.json
+          disable_search: true
+          # Optional: add a CODECOV_TOKEN repository secret once the repo is
+          # activated on codecov.io. Tokenless uploads work for public repos.
+          token: ${{ secrets.CODECOV_TOKEN }}
+          fail_ci_if_error: false

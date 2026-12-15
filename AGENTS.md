@@ -42,4 +42,4 @@ Angular 8 workspace (CLI ~8.3.29, TypeScript ~3.4.5, ng-packagr 5, tslint + code
 ## Caveats
 
 - `npm run lint-lib` reports ~108 pre-existing errors on a fresh checkout (formatting/`prefer-const`-class violations in `src/lib/`). Don't treat the baseline as clean — only new errors are actionable.
-- Travis CI (`.travis.yml`, Node 12, `npm run test-lib` + codecov) is the only CI config; there are no GitHub Actions workflows.
+- CI runs on GitHub Actions (`.github/workflows/ci.yml`): Node 22, `npm install`, `npm run test-lib` (with `NODE_OPTIONS=--openssl-legacy-provider`), then coverage uploaded to codecov via `codecov/codecov-action`. Travis was removed (the repo was never activated there).
