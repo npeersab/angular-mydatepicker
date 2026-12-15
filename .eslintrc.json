@@ -5,6 +5,7 @@
       "files": ["*.ts"],
       "parser": "@typescript-eslint/parser",
       "extends": [
+        "eslint:recommended",
         "plugin:@angular-eslint/recommended",
         "plugin:@typescript-eslint/recommended"
       ],
