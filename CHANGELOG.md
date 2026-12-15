@@ -866,3 +866,9 @@
 * The published package now declares `peerDependencies` on `@angular/core`, `@angular/common` and `@angular/forms` (`^8.0.0`).
 * The package is published as `@npeersab/angular-mydatepicker`.
 
+# 0.12.1 (2026-12-15)
+
+### Bug Fixes
+
+* The README badges and the development-section coverage link now point at this fork's GitHub Actions CI and Codecov project instead of the upstream ones.
+
