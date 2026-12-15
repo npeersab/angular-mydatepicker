@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Angular 8 workspace (CLI ~8.3.29, TypeScript ~3.4.5, ng-packagr 5, tslint + codelyzer). Three projects in `angular.json`:
+Angular 9 workspace (CLI ~9.1.15, TypeScript ~3.8.3, ng-packagr 9, tslint 6 + codelyzer). Three projects in `angular.json`:
 
 - `AngularMyDatePicker` — the library (`projects/angular-mydatepicker`), published to npm as `@npeersab/angular-mydatepicker` (this repo is a fork of kekeh/angular-mydatepicker)
 - `angular-mydatepicker-example` — demo app (default project, sources in `example/`)
@@ -9,7 +9,7 @@ Angular 8 workspace (CLI ~8.3.29, TypeScript ~3.4.5, ng-packagr 5, tslint + code
 ## Setup (verified on Node 22 / npm 10)
 
 - `npm install` — plain install, no flags needed. No lockfile is committed (`package-lock.json` is gitignored).
-- `tsickle ~0.36.0` in devDependencies is load-bearing even though nothing imports it directly: ng-packagr 5 requires it at runtime (for `annotateForClosureCompiler` in `tsconfig.lib.json`) without declaring it. Its peer range pins TypeScript to ~3.4.x — keep `typescript ~3.4.5` (Angular 8.2's compiler-cli accepts >=3.4 <3.6). Do not "clean up" either one without re-running `build-lib`.
+- `tsickle` was removed in 0.13.0: ng-packagr 9 doesn't need it (and `annotateForClosureCompiler` was dropped from `tsconfig.lib.json`). TypeScript is pinned to `~3.8.3` — Angular 9.1's compiler-cli accepts `>=3.6 <3.9`, the official update guidance caps at 3.8.3.
 - Prefix ng build/serve/test commands with `NODE_OPTIONS=--openssl-legacy-provider` — webpack 4's md4 hash fails on OpenSSL 3 (`ERR_OSSL_EVP_UNSUPPORTED`).
 - With just the flag: `npm run test-lib` (73 specs), `npm run build-lib`, and the demo dev + `--prod` builds all pass.
 
@@ -31,9 +31,9 @@ Angular 8 workspace (CLI ~8.3.29, TypeScript ~3.4.5, ng-packagr 5, tslint + code
 
 ## Library conventions
 
-- Public API surface is `projects/angular-mydatepicker/src/public-api.ts` (ng-package entryFile) — new exports must be added there.
+- Public API surface is `projects/angular-mydatepicker/src/public-api.ts` (ng-package entryFile) — new exports must be added there. ng-packagr 9 enforces this strictly (NG3001): every class reachable from the public API — e.g. anything in the module's `declarations`/`exports` — must be exported from the entrypoint or the library build fails.
 - Angular 8 requires an explicit `static` flag on every `@ViewChild`/`@ViewChildren`/`@ContentChild` query. Existing queries use `{static: true}` (targets are plain elements, not inside structural directives); use `{static: false}` for query targets inside `*ngIf`/`*ngFor`.
-- The published package declares `peerDependencies` on `@angular/core`, `@angular/common`, `@angular/forms` `^8.0.0` in `projects/angular-mydatepicker/package.json` — ng-packagr copies them into `dist`.
+- The published package declares `peerDependencies` on `@angular/core`, `@angular/common`, `@angular/forms` `^9.0.0` in `projects/angular-mydatepicker/package.json` — ng-packagr copies them into `dist`.
 - One interface per file in `src/lib/interfaces/` (`my-*.interface.ts`); one enum per file in `src/lib/enums/`.
 - All component styles live in a single shared stylesheet `src/lib/css/angular-mydatepicker.style.css` (referenced from `calendar.component.ts` styleUrls).
 - Version is duplicated in root `package.json`, `projects/angular-mydatepicker/package.json`, and `CHANGELOG.md` (chronological, oldest first) — keep all three in sync.
@@ -41,5 +41,5 @@ Angular 8 workspace (CLI ~8.3.29, TypeScript ~3.4.5, ng-packagr 5, tslint + code
 
 ## Caveats
 
-- `npm run lint-lib` reports ~108 pre-existing errors on a fresh checkout (formatting/`prefer-const`-class violations in `src/lib/`). Don't treat the baseline as clean — only new errors are actionable.
+- `npm run lint-lib` reports ~92 pre-existing errors on a fresh checkout (tslint 6.1 `recommended` baseline; formatting/`prefer-const`-class violations in `src/lib/`). Don't treat the baseline as clean — only new errors are actionable.
 - CI runs on GitHub Actions (`.github/workflows/ci.yml`): Node 22, `npm install`, `npm run test-lib` (with `NODE_OPTIONS=--openssl-legacy-provider`), then coverage uploaded to codecov via `codecov/codecov-action`. Travis was removed (the repo was never activated there).

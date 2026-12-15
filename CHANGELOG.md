@@ -872,3 +872,15 @@
 
 * The README badges and the development-section coverage link now point at this fork's GitHub Actions CI and Codecov project instead of the upstream ones.
 
+# 0.13.0 (2026-12-15)
+
+### Bug Fixes
+
+* none
+
+### Features
+
+* Updated the library to Angular 9 (Ivy is the default compiler; the package is built with ng-packagr 9 as an Ivy partial-compilation library). The published package now declares `peerDependencies` on `@angular/core`, `@angular/common` and `@angular/forms` (`^9.0.0`).
+* Toolchain: TypeScript ~3.8.3, rxjs ~6.5.4, zone.js ~0.10.2, tslib ^1.10.0, Angular CLI ~9.1.15. The `tsickle` dev dependency was removed (ng-packagr 9 no longer needs it).
+* `FooterBarComponent` is now exported from the package entrypoint - it was already exported from `AngularMyDatePickerModule`, and ng-packagr 9 requires every class visible to consumers to be exported from the top-level entrypoint (NG3001).
+

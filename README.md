@@ -15,7 +15,7 @@ Screenshots using [predefined styles](https://github.com/kekeh/angular-mydatepic
 [![npm](https://img.shields.io/npm/dt/%40npeersab%2Fangular-mydatepicker.svg)](https://www.npmjs.com/package/@npeersab/angular-mydatepicker)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/kekeh/angular-mydatepicker/blob/master/LICENSE)
 
-> **Fork notice:** This project is a fork of [kekeh/angular-mydatepicker](https://github.com/kekeh/angular-mydatepicker). All credit for the original datepicker library belongs to its author, [kekeh](https://github.com/kekeh). This fork maintains the Angular 8 compatible release line, published as [@npeersab/angular-mydatepicker](https://www.npmjs.com/package/@npeersab/angular-mydatepicker).
+> **Fork notice:** This project is a fork of [kekeh/angular-mydatepicker](https://github.com/kekeh/angular-mydatepicker). All credit for the original datepicker library belongs to its author, [kekeh](https://github.com/kekeh). This fork maintains the Angular 9 compatible release line, published as [@npeersab/angular-mydatepicker](https://www.npmjs.com/package/@npeersab/angular-mydatepicker).
 
 ## Browser support (tested)
 
@@ -27,6 +27,7 @@ Screenshots using [predefined styles](https://github.com/kekeh/angular-mydatepic
 
 | Package version | Angular | Notes |
 | :------------- | :------ | :---- |
+| 0.13.x (`@npeersab/angular-mydatepicker`) | 9.x | Ivy; declares `peerDependencies` on `@angular/core`, `@angular/common`, `@angular/forms` (`^9.0.0`) |
 | 0.12.x (`@npeersab/angular-mydatepicker`) | 8.x | declares `peerDependencies` on `@angular/core`, `@angular/common`, `@angular/forms` (`^8.0.0`) |
 | 0.0.1 - 0.11.5 (`angular-mydatepicker`) | 7.x | built and tested with Angular 7.2 |
 
@@ -36,7 +37,7 @@ Highly configurable Angular datepicker and date range picker.
 
 Basic idea to create this library was to make it as configurable as possible. The library is implemented as a directive. It is done this way, because then there is more choices to configure it. 
 
-Online demo is [here](https://npeersab.github.io/angular-mydatepicker/) (Angular 8 version, this fork). The original demo is [here](http://kekeh.github.io/angular-mydatepicker).
+Online demo is [here](https://npeersab.github.io/angular-mydatepicker/) (Angular 9 version, this fork). The original demo is [here](http://kekeh.github.io/angular-mydatepicker).
 
 
 ### Main features
@@ -77,7 +78,7 @@ Code examples are [here](https://github.com/kekeh/angular-mydatepicker/wiki).
 
 To install this component to an external project, follow the procedure:
 
-> Version 0.12.x requires Angular 8 or later - see [Angular compatibility](#angular-compatibility).
+> Version 0.13.x requires Angular 9 or later - see [Angular compatibility](#angular-compatibility).
 
 1. __npm install @npeersab/angular-mydatepicker --save__
 
@@ -451,7 +452,7 @@ In order the following commands work you need a __git client__ and __npm__.
   1. __npm install path_to_folder/angular-mydatepicker-0.0.1.tgz__
 
 ## Demo
-Online demo (Angular 8 version, this fork) is [here](https://npeersab.github.io/angular-mydatepicker/).
+Online demo (Angular 9 version, this fork) is [here](https://npeersab.github.io/angular-mydatepicker/).
 The original demo is [here](http://kekeh.github.io/angular-mydatepicker).
 
 ## License
@@ -459,7 +460,7 @@ The original demo is [here](http://kekeh.github.io/angular-mydatepicker).
 
 ## Author
 * [kekeh](https://github.com/kekeh) - original author of this library
-* [Noor Peersab](https://github.com/npeersab) - Angular 8 update, this fork
+* [Noor Peersab](https://github.com/npeersab) - Angular 8/9 updates, this fork
 
 ## Keywords
 * datepicker
