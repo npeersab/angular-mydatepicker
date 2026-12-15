@@ -22,8 +22,7 @@ module.exports = function (config) {
         { type: 'html' },
         { type: 'lcovonly' },
         { type: 'json' }
-      ],
-      fixWebpackSourcePaths: true
+      ]
     },
     reporters: ['progress', 'kjhtml'],
     port: 9876,

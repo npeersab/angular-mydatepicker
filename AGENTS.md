@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Angular 12 workspace (CLI ~12.2.18, TypeScript ~4.2.4, ng-packagr 12, tslint 6 + codelyzer 6). Three projects in `angular.json`:
+Angular 12 workspace (CLI ~12.2.18, TypeScript ~4.3.5, ng-packagr 12, tslint 6 + codelyzer 6). Three projects in `angular.json`:
 
 - `AngularMyDatePicker` — the library (`projects/angular-mydatepicker`), published to npm as `@npeersab/angular-mydatepicker` (this repo is a fork of kekeh/angular-mydatepicker)
 - `angular-mydatepicker-example` — demo app (default project, sources in `example/`)
