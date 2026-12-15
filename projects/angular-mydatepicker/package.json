@@ -1,6 +1,6 @@
 {
   "name": "@npeersab/angular-mydatepicker",
-  "version": "0.13.0",
+  "version": "0.13.1",
   "description": "Angular datepicker and date range picker",
   "homepage": "https://npeersab.github.io/angular-mydatepicker/",
   "keywords": [
@@ -15,7 +15,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/npeersab/angular-mydatepicker.git"
+    "url": "git+https://github.com/npeersab/angular-mydatepicker.git"
   },
   "peerDependencies": {
     "@angular/common": "^9.0.0",

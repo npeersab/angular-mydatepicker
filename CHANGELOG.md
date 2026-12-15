@@ -872,11 +872,13 @@
 
 * The README badges and the development-section coverage link now point at this fork's GitHub Actions CI and Codecov project instead of the upstream ones.
 
-# 0.13.0 (2026-12-15)
+# 0.13.1 (2026-12-15)
+
+> Note: this release was first cut as 0.13.0, but that version was unpublished from npm due to a packaging issue (the release tarball got bundled inside the package, and the README still listed an old Angular CLI version). npm does not allow reusing a published version number, so the corrected release ships as 0.13.1.
 
 ### Bug Fixes
 
-* none
+* README: Angular CLI version references updated to 9.1.15.
 
 ### Features
 
