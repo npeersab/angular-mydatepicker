@@ -932,3 +932,18 @@
 * Workspace: the demo build adopts the Angular 12 production-by-default shape (`defaultConfiguration: "production"` on the build target, a `development` configuration pinning the previous dev defaults, `defaultConfiguration: "development"` on serve) - plain `ng build` is now a production build and `--prod` is deprecated. The redundant `aot: true` option was dropped (it is the default since Angular 11 and the new production config no longer needs it).
 * Official Angular 12 migrations applied: zone.js entry-point imports rewritten to the 0.11 paths (`zone.js`, `zone.js/testing`, `zone.js/plugins/zone-error`), and `emitDecoratorMetadata` removed from the root and library tsconfigs (Ivy no longer needs it).
 
+# 0.17.0 (2026-12-15)
+
+### Bug Fixes
+
+* none
+
+### Features
+
+* Updated the library to Angular 13. The published package now declares `peerDependencies` on `@angular/core`, `@angular/common` and `@angular/forms` (`^13.0.0`).
+* Toolchain: TypeScript ~4.4.4 (the range every v13 build tool peers: `>=4.4.3 <4.7`), Angular CLI ~13.3.11, ng-packagr 13 (13.3.1). The framework packages are ~13.4.0 (the last 13.x release); CLI, build-angular and ng-packagr cap at 13.3.x (no 13.4.0 exists for them). zone.js ~0.11.4 is unchanged - it is now an exact peer of `@angular/core` 13 - and rxjs ~6.5.4 stays within the Angular 13 peer range.
+* tslib bumped to ^2.3.0: `@angular/core` 13 dropped its tslib peer dependency, and the range now comes from ng-packagr 13 (it injects `dependencies.tslib: ^2.3.0` into the published package).
+* Lint migrated from tslint + codelyzer to eslint + @angular-eslint (the official successor). Removed `tslint` ~6.1.0 and `codelyzer` ^6.0.2 - codelyzer's last release (6.0.2) peers `@angular/core <13`, so it would ERESOLVE against Angular 13, and build-angular 13 removed the `tslint` builder. Added `eslint` ~8.57.1, `@typescript-eslint/parser` + `@typescript-eslint/eslint-plugin` ~5.62.0 and `@angular-eslint/{builder,eslint-plugin,eslint-plugin-template,template-parser}` ~13.5.0. The three `tslint.json` files were replaced by a single root `.eslintrc.json`, and the `angular.json` lint targets now use `@angular-eslint/builder:lint`. The 10 codelyzer Angular rules map to their `@angular-eslint/*` equivalents through `plugin:@angular-eslint/recommended` (e.g. `use-input-property-decorator` -> `no-inputs-metadata-property`, `use-life-cycle-interface` -> `use-lifecycle-interface`, promoted to `error` for parity).
+* The `NODE_OPTIONS=--openssl-legacy-provider` workaround stays: build-angular 13 pins webpack 5.76.1, which still defaults to the md4 hash function that OpenSSL 3 (Node 17+) rejects.
+* Angular 13 flips the TestBed `teardown` default to `true`; the 73-spec suite passes unchanged (no opt-out migration needed).
+
