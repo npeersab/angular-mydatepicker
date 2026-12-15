@@ -947,3 +947,19 @@
 * The `NODE_OPTIONS=--openssl-legacy-provider` workaround stays: build-angular 13 pins webpack 5.76.1, which still defaults to the md4 hash function that OpenSSL 3 (Node 17+) rejects.
 * Angular 13 flips the TestBed `teardown` default to `true`; the 73-spec suite passes unchanged (no opt-out migration needed).
 
+# 0.18.0 (2026-12-15)
+
+### Bug Fixes
+
+* none
+
+### Features
+
+* Updated the library to Angular 14. The published package now declares `peerDependencies` on `@angular/core`, `@angular/common` and `@angular/forms` (`^14.0.0`).
+* Toolchain: TypeScript ~4.6.4 (the range every v14 build tool peers: `>=4.6.2 <4.9`), Angular CLI ~14.2.13, ng-packagr 14 (14.2.2). The framework packages are ~14.3.0 (the last 14.x release). zone.js ~0.11.4 and rxjs ~6.5.4 are unchanged - zone.js ~0.11.4 remains an exact peer of `@angular/core` 14 and both stay within the Angular 14 peer ranges.
+* ng-packagr is pinned to `~14.2.2` rather than caret-to-major: the latest 14.x (14.3.0) peers `@angular/compiler-cli ^15.0.0-next` - it targets Angular 15 - and would ERESOLVE against Angular 14, so 14.2.2 is the newest release that still peers `@angular/compiler-cli ^14`.
+* `@angular-eslint/*` bumped from ~13.5.0 to ~14.4.0 (the latest 14.x). Its eslint peer is still `^7||^8`, so eslint ~8.57.1 and @typescript-eslint ~5.62.0 are unchanged and `.eslintrc.json` needs no edits.
+* The `NODE_OPTIONS=--openssl-legacy-provider` workaround stays: build-angular 14.2 pins webpack 5.76.1, the same md4-defaulting version as build-angular 13.3.
+* Workspace: removed the `defaultProject` option from `angular.json` (the official Angular 14 `remove-default-project-option` migration); the demo app now resolves from the current working directory.
+* Angular 14's typed-forms change is a no-op for this library: `ControlValueAccessor` stays non-generic and the forms model classes' new type parameters default to `any`, so the directive's unparameterized `AbstractControl` usage needs no changes.
+
