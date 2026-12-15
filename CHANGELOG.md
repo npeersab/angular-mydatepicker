@@ -886,3 +886,18 @@
 * Toolchain: TypeScript ~3.8.3, rxjs ~6.5.4, zone.js ~0.10.2, tslib ^1.10.0, Angular CLI ~9.1.15. The `tsickle` dev dependency was removed (ng-packagr 9 no longer needs it).
 * `FooterBarComponent` is now exported from the package entrypoint - it was already exported from `AngularMyDatePickerModule`, and ng-packagr 9 requires every class visible to consumers to be exported from the top-level entrypoint (NG3001).
 
+# 0.14.0 (2026-12-15)
+
+### Bug Fixes
+
+* none
+
+### Features
+
+* Updated the library to Angular 10. The published package now declares `peerDependencies` on `@angular/core`, `@angular/common` and `@angular/forms` (`^10.0.0`).
+* Toolchain: TypeScript ~3.9.10, tslib ^2.0.0 (required by Angular 10 - `@angular/core` 10 and ng-packagr 10 both depend on tslib 2), rxjs ~6.5.4, zone.js ~0.10.2, Angular CLI ~10.2.4, ng-packagr 10.
+* Removed the `entryComponents` entry from `AngularMyDatePickerModule` - entry components are not required by the Ivy compiler/runtime, and the package only supports Angular 10+ (Ivy) consumers.
+* Specs migrated from the deprecated `TestBed.get` to `TestBed.inject`.
+* The built package no longer ships `esm5`/`fesm5` bundles - the Angular Package Format removed them in v10; `module` now points at `fesm2015`.
+* Workspace: removed the deprecated `es5BrowserSupport` flag from `angular.json` (rejected by the CLI 10 schema) and set the root tsconfig `target` to `es2015` - the demo build now uses differential loading (es2015 + es5 bundles).
+

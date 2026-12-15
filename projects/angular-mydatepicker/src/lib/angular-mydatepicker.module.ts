@@ -24,7 +24,6 @@ import {AngularMyDatePickerCalendarDirective} from "./directives/angular-mydatep
     AngularMyDatePickerDirective,
     AngularMyDatePickerCalendarDirective
   ],
-  entryComponents: [CalendarComponent],
   exports: [
     CalendarComponent,
     SelectionBarComponent,
