@@ -25,8 +25,8 @@ artifacts.forEach(file => {
 
 // ng-packagr (9+) injects a `prepublishOnly` guard into the built package.json
 // that blocks publishing Ivy-compiled packages (Angular 8/9 transition guidance
-// for View Engine compatibility). This package declares peerDependencies on
-// Angular ^10.0.0, so Ivy-only output is intentional - strip the guard.
+// for View Engine compatibility). This package is Ivy-only by design (peer
+// dependencies track the latest Angular line), so strip the guard.
 const pkgPath = path.resolve(__dirname, '..', 'dist/angular-mydatepicker/package.json');
 const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf-8'));
 if (pkg.scripts && pkg.scripts.prepublishOnly) {
