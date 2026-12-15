@@ -915,3 +915,20 @@
 * Added `declarationMap: true` to the library tsconfig - the official Angular 11 migration for library builds; the built package now ships `.d.ts.map` declaration maps alongside the `.d.ts` files.
 * Workspace: removed the deprecated `extractCss` option from the demo build config (deprecated in Angular 11).
 
+# 0.16.0 (2026-12-15)
+
+### Bug Fixes
+
+* none
+
+### Features
+
+* Updated the library to Angular 12. The published package now declares `peerDependencies` on `@angular/core`, `@angular/common` and `@angular/forms` (`^12.0.0`).
+* Toolchain: TypeScript ~4.3.5 (the range build-angular 12.2 peers: `~4.2.3 || ~4.3.2`, where `~4.3.2` means `>=4.3.2 <4.4.0`), Angular CLI ~12.2.18, ng-packagr 12. build-angular moved from the `0.11xx` versioning scheme to framework-aligned versions (`~12.2.18`; `0.1202.x` never existed). zone.js ~0.11.4 and tslib ^2.2.0 are required by Angular 12; rxjs ~6.5.4 unchanged (still within the Angular 12 peer range).
+* ng-packagr 12 dropped its terser dependency: the UMD bundle (`main`) is no longer minified. The ESM bundles (`module`/`es2015`/`fesm2015`) were never minified and are unchanged; only the UMD fallback grows.
+* Test stack bumped to the Angular 12 workspace defaults: karma ~6.3.0 (required by build-angular 12's peer range `^6.3.0`), jasmine-core and @types/jasmine ~3.8.0. The coverage reporter switched from the unmaintained `karma-coverage-istanbul-reporter` to `karma-coverage` ~2.0.3 (the official Angular 12 default), configured to keep the same output directory and report types; `karma-jasmine-html-reporter` stays at ~1.4.2.
+* Angular 12 moves to webpack 5, but the `NODE_OPTIONS=--openssl-legacy-provider` workaround stays: webpack 5 kept md4 as the default hash function through the whole 5.x line (build-angular 12.2 pins webpack 5.50.0), and OpenSSL 3 (Node 17+) still rejects it natively - the CI workflow keeps the flag.
+* Removed the `overrides.terser` pin - the workaround is obsolete: build-angular 12 ships terser 5.14.2 (no `source-map` 0.7.x dependency) and ng-packagr 12 has no terser dependency.
+* Workspace: the demo build adopts the Angular 12 production-by-default shape (`defaultConfiguration: "production"` on the build target, a `development` configuration pinning the previous dev defaults, `defaultConfiguration: "development"` on serve) - plain `ng build` is now a production build and `--prod` is deprecated. The redundant `aot: true` option was dropped (it is the default since Angular 11 and the new production config no longer needs it).
+* Official Angular 12 migrations applied: zone.js entry-point imports rewritten to the 0.11 paths (`zone.js`, `zone.js/testing`, `zone.js/plugins/zone-error`), and `emitDecoratorMetadata` removed from the root and library tsconfigs (Ivy no longer needs it).
+

@@ -1,6 +1,6 @@
 # angular-mydatepicker
 
-This library was generated with [Angular CLI](https://github.com/angular/angular-cli) version 11.2.19.
+This library was generated with [Angular CLI](https://github.com/angular/angular-cli) version 12.2.18.
 
 ## Build
 

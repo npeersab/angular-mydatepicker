@@ -23,7 +23,7 @@ artifacts.forEach(file => {
   });
 });
 
-// ng-packagr (9+) injects a `prepublishOnly` guard into the built package.json
+// ng-packagr (9+) may inject a `prepublishOnly` guard into the built package.json
 // that blocks publishing Ivy-compiled packages (Angular 8/9 transition guidance
 // for View Engine compatibility). This package is Ivy-only by design (peer
 // dependencies track the latest Angular line), so strip the guard.
