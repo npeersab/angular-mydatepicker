@@ -901,3 +901,17 @@
 * The built package no longer ships `esm5`/`fesm5` bundles - the Angular Package Format removed them in v10; `module` now points at `fesm2015`.
 * Workspace: removed the deprecated `es5BrowserSupport` flag from `angular.json` (rejected by the CLI 10 schema) and set the root tsconfig `target` to `es2015` - the demo build now uses differential loading (es2015 + es5 bundles).
 
+# 0.15.0 (2026-12-15)
+
+### Bug Fixes
+
+* none
+
+### Features
+
+* Updated the library to Angular 11. The published package now declares `peerDependencies` on `@angular/core`, `@angular/common` and `@angular/forms` (`^11.0.0`).
+* Toolchain: TypeScript ~4.0.8 (Angular 11 dropped support for TypeScript 3.9), Angular CLI ~11.2.19, ng-packagr 11. rxjs ~6.5.4 and zone.js ~0.10.2 unchanged (still within the Angular 11 peer ranges). Test stack bumped to the Angular 11 workspace defaults: jasmine-core and @types/jasmine ~3.6.0, karma-jasmine ~4.0.0, jasmine-spec-reporter ~5.0.0.
+* The library build now uses the built-in `@angular-devkit/build-angular:ng-packagr` builder - the `@angular-devkit/build-ng-packagr` package was removed in Angular 11; the builder options are unchanged.
+* Added `declarationMap: true` to the library tsconfig - the official Angular 11 migration for library builds; the built package now ships `.d.ts.map` declaration maps alongside the `.d.ts` files.
+* Workspace: removed the deprecated `extractCss` option from the demo build config (deprecated in Angular 11).
+
