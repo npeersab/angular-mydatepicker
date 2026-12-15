@@ -64,7 +64,7 @@ Online demo is [here](https://npeersab.github.io/angular-mydatepicker/) (Angular
 
 ### Project
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version __8.3.29__.
+This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version __9.1.15__.
 
 Source code of the component is in the [projects/angular-mydatepicker/src](https://github.com/npeersab/angular-mydatepicker/tree/master/projects/angular-mydatepicker/src) folder.
 
@@ -423,7 +423,7 @@ In order the following commands work you need a __git client__ and __npm__.
   1. __git clone https://github.com/npeersab/angular-mydatepicker.git__
   2. __cd angular-mydatepicker__
 
-* Install tools (version >= 8.3.29):
+* Install tools (version >= 9.1.15):
   1. __npm install --g @angular/cli__
 
 * Install dependencies:
