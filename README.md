@@ -9,8 +9,8 @@ Screenshots using [predefined styles](https://github.com/kekeh/angular-mydatepic
 
 **Angular datepicker and date range picker**
 
-[![Build Status](https://travis-ci.org/kekeh/angular-mydatepicker.svg?branch=master)](https://travis-ci.org/kekeh/angular-mydatepicker)
-[![codecov](https://codecov.io/gh/kekeh/angular-mydatepicker/branch/master/graph/badge.svg)](https://codecov.io/gh/kekeh/angular-mydatepicker)
+[![Build Status](https://app.travis-ci.com/npeersab/angular-mydatepicker.svg?branch=master)](https://app.travis-ci.com/github/npeersab/angular-mydatepicker)
+[![codecov](https://codecov.io/gh/npeersab/angular-mydatepicker/branch/master/graph/badge.svg)](https://codecov.io/gh/npeersab/angular-mydatepicker)
 [![npm](https://img.shields.io/npm/v/%40npeersab%2Fangular-mydatepicker.svg?maxAge=2592000?style=flat-square)](https://www.npmjs.com/package/@npeersab/angular-mydatepicker)
 [![npm](https://img.shields.io/npm/dt/%40npeersab%2Fangular-mydatepicker.svg)](https://www.npmjs.com/package/@npeersab/angular-mydatepicker)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/kekeh/angular-mydatepicker/blob/master/LICENSE)
