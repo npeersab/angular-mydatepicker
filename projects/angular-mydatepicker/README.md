@@ -13,3 +13,5 @@ After building your library with `npm run build-lib`, go to the dist folder `cd 
 ## Publishing
 
 After building your library with `npm run build-lib`, go to the dist folder `cd dist/angular-mydatepicker` and run `npm publish`.
+
+> Note: do not leave a packed `.tgz` file inside `dist/angular-mydatepicker` when publishing - the folder has no `files` whitelist, so npm would bundle the tarball into the package. Pack release tarballs elsewhere (`npm pack --pack-destination ...`) or delete them before publishing.
