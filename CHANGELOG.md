@@ -963,3 +963,18 @@
 * Workspace: removed the `defaultProject` option from `angular.json` (the official Angular 14 `remove-default-project-option` migration); the demo app now resolves from the current working directory.
 * Angular 14's typed-forms change is a no-op for this library: `ControlValueAccessor` stays non-generic and the forms model classes' new type parameters default to `any`, so the directive's unparameterized `AbstractControl` usage needs no changes.
 
+# 0.19.0 (2026-12-15)
+
+### Bug Fixes
+
+* none
+
+### Features
+
+* Updated the library to Angular 15. The published package now declares `peerDependencies` on `@angular/core`, `@angular/common` and `@angular/forms` (`^15.0.0`).
+* Toolchain: TypeScript ~4.8.4 (the range every v15 build tool peers: `>=4.8.2 <5.0`), Angular CLI ~15.2.11, ng-packagr 15 (15.2.2). The framework packages are ~15.2.0 (the last 15.x minor; installs 15.2.10). zone.js ~0.11.4 and rxjs ~6.5.4 are unchanged - the `@angular/core` 15 peer range for zone.js is now `~0.11.4 || ~0.12.0 || ~0.13.0` (no longer an exact peer, as in 14) and both stay within the Angular 15 peer ranges.
+* ng-packagr is pinned to `~15.2.2`: unlike the 14 line, the 15 line has no major-crossing trap - the latest 15.x (15.2.2) still peers `@angular/compiler-cli ^15` - the strict tilde is kept for house reproducibility.
+* `@angular-eslint/*` bumped from ~14.4.0 to ~15.2.1 (the latest 15.x). Its eslint peer is still `^7.20||^8`, so eslint ~8.57.1 and @typescript-eslint ~5.62.0 are unchanged and `.eslintrc.json` needs no edits.
+* The `NODE_OPTIONS=--openssl-legacy-provider` workaround stays: build-angular 15.2 pins webpack 5.76.1, the same md4-defaulting version as build-angular 14.2.
+* Angular 15's karma builder no longer parses `require.context` (a build-angular 15 breaking change - webpack-specific features are no longer supported), so spec discovery is now automatic via the builder's `include` option (default `**/*.spec.ts` relative to the project root). The official `update-karma-main-file` migration removes the `require.context` calls from the karma main file; applied by hand to both `projects/angular-mydatepicker/src/test.ts` and `example/test.ts` (the `declare const require`, the `require.context` call and the `context.keys().map(context)` line are gone; the testing-environment init stays; `angular.json` needs no change). All 73 specs still pass. The remaining v15 items are N/A here: the only other automatic migrations are two router schematics (`router-link-with-href`, `relative-link-resolution`) and the library/demo have no router; there is no `enableIvy` in the tsconfigs, all five `TestBed.inject` call sites are single-argument (v15 deprecates only the `InjectFlags` parameter form), and there is no `providedIn: 'any'`.
+
