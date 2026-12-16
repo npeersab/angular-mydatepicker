@@ -1012,3 +1012,20 @@
 * The `NODE_OPTIONS=--openssl-legacy-provider` workaround stays: build-angular 17.3.17 pins webpack 5.94.0 - the same md4-defaulting version as build-angular 16.2.16.
 * Node 16 is dropped: the v17 toolchain engines are `^18.13.0 || >=20.9.0`; the repo and the CI workflow run Node 22, in range.
 * Official v17 migrations: `update-workspace-config` applied by hand (`browserTarget` -> `buildTarget` on the serve and extract-i18n targets - 3 sites in `angular.json`); the two `@nguniversal` migrations and `add-browser-sync-dependency` are N/A (no `@nguniversal` usage, no ssr-dev-server target); the optional `use-application-builder` migration is declined (the webpack `browser` builder stays). The remaining v17 breaking changes are all N/A here: no `ngSwitch` (the strict-equality change), no signals (the `WritableSignal.mutate` removal), no router/hydration usage, no `OnPush` components (the dynamically-created calendar component is unaffected), and `REMOVE_STYLES_ON_COMPONENT_DESTROY` now defaults to `true` - the 73-spec suite passes unchanged.
+
+# 0.22.0 (2026-12-16)
+
+### Bug Fixes
+
+* none
+
+### Features
+
+* Updated the library to Angular 18. The published package now declares `peerDependencies` on `@angular/core`, `@angular/common` and `@angular/forms` (`^18.0.0`).
+* Toolchain: TypeScript ~5.4.5 (the peer-floor minor - every v18 build tool peers `>=5.4 <5.6`, and TypeScript <5.4 is no longer supported), Angular CLI ~18.2.21, ng-packagr 18 (18.2.1). The framework packages are ~18.2.0 (the last 18.x minor; installs 18.2.14).
+* zone.js ~0.14.10 is unchanged - the `@angular/core` 18 peer range is `~0.14.10` exactly (the 17-era `~0.14.0` is narrowed), which the repo already pins. rxjs ~6.5.4 is unchanged - it stays within the `^6.5.3 || ^7.4.0` peer range.
+* No Angular Package Format change on the ng-packagr 18 line (its only 18.0.0 breaking change is the Node.js 18.19.1/20.11.1 floor): the dist keeps the APF-v16 shape from 0.20.0 - a single `fesm2022` bundle (`module` points at it) plus `typings`/`index.d.ts`, the `exports` map and `sideEffects: false`. tslib `^2.3.0` remains the only dependency.
+* `@angular-eslint/*` bumped from ~17.5.3 to ~18.4.3 (the latest stable 18.x). Its eslint peer is now `^8.57.0 || ^9.0.0`, so eslint ~8.57.1 is unchanged; `@typescript-eslint/utils` becomes a peer (`^7.11.0 || ^8.0.0`) instead of an internal exact dependency, so @typescript-eslint ~7.11.0 is unchanged and `.eslintrc.json` needs no edits.
+* The `NODE_OPTIONS=--openssl-legacy-provider` workaround stays: build-angular 18.2.21 pins webpack 5.94.0 - the same md4-defaulting version as build-angular 16.2.16 and 17.3.17.
+* Node 16 and the pre-18.19/pre-20.11 lines are dropped: the v18 toolchain engines are `^18.19.1 || ^20.11.1 || >=22.0.0`; the repo and the CI workflow run Node 22, in range.
+* Official v18 migrations: all N/A or declined - the optional `use-application-builder` migration is declined (the webpack `browser` builder stays); `http-providers`, `invalid-two-way-bindings` and `after-render-phase` have nothing to migrate (no `@angular/common/http` usage, no invalid two-way bindings, no `afterRender`). The remaining v18 breaking changes are all N/A here: no `OnPush` components, no router/SSR/web-worker/`TransferState`/`AnimationDriver` usage. The change-detection scheduling change (extra rounds for out-of-zone state updates) breaks no spec; the only source change is the component spec's `beforeEach(async(...))` -> `beforeEach(waitForAsync(...))` (Angular 18 removed the `async` test helper from `@angular/core/testing`) - the 73-spec suite passes.
