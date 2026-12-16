@@ -11,7 +11,8 @@
       ],
       "rules": {
         "@angular-eslint/use-lifecycle-interface": "error",
-        "@angular-eslint/prefer-standalone": "off"
+        "@angular-eslint/prefer-standalone": "off",
+        "@angular-eslint/prefer-inject": "off"
       }
     },
     {
