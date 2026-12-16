@@ -978,3 +978,20 @@
 * The `NODE_OPTIONS=--openssl-legacy-provider` workaround stays: build-angular 15.2 pins webpack 5.76.1, the same md4-defaulting version as build-angular 14.2.
 * Angular 15's karma builder no longer parses `require.context` (a build-angular 15 breaking change - webpack-specific features are no longer supported), so spec discovery is now automatic via the builder's `include` option (default `**/*.spec.ts` relative to the project root). The official `update-karma-main-file` migration removes the `require.context` calls from the karma main file; applied by hand to both `projects/angular-mydatepicker/src/test.ts` and `example/test.ts` (the `declare const require`, the `require.context` call and the `context.keys().map(context)` line are gone; the testing-environment init stays; `angular.json` needs no change). All 73 specs still pass. The remaining v15 items are N/A here: the only other automatic migrations are two router schematics (`router-link-with-href`, `relative-link-resolution`) and the library/demo have no router; there is no `enableIvy` in the tsconfigs, all five `TestBed.inject` call sites are single-argument (v15 deprecates only the `InjectFlags` parameter form), and there is no `providedIn: 'any'`.
 
+# 0.20.0 (2026-12-16)
+
+### Bug Fixes
+
+* none
+
+### Features
+
+* Updated the library to Angular 16. The published package now declares `peerDependencies` on `@angular/core`, `@angular/common` and `@angular/forms` (`^16.0.0`).
+* Toolchain: TypeScript ~4.9.5 (the peer-floor minor - every v16 build tool peers `>=4.9.3 <5.2`, and TypeScript 4.8 is no longer supported), Angular CLI ~16.2.16, ng-packagr 16 (16.2.3). The framework packages are ~16.2.0 (the last 16.x minor; installs 16.2.12).
+* zone.js is bumped from ~0.11.4 to ~0.13.3 - the `@angular/core` 16 peer range is narrowed to `~0.13.0` (the 15-era three-way range `~0.11.4 || ~0.12.0 || ~0.13.0` is gone, so 0.11/0.12 are no longer installable). The entry points are unchanged (`zone.js`, `zone.js/testing`, `zone.js/plugins/zone-error` - verified from the 0.13.3 exports map, which also keeps a `dist/` shim) and the repo has no `zone.js/dist` imports. rxjs ~6.5.4 is unchanged - it stays within the `^6.5.3 || ^7.4.0` peer range.
+* The published package format changes with Angular Package Format v16 (an ng-packagr 16 breaking change): the FESM2015/FESM2020 bundles and the `es2020`/`fesm2015`/`fesm2020` package.json fields are removed - the dist now carries a single `fesm2022` bundle (`module` points at it) plus `typings`/`index.d.ts`. tslib `^2.3.0` remains the only dependency.
+* ng-packagr is pinned to `~16.2.3`: like the 15 line, the 16 line has no major-crossing trap - every 16.x peers `@angular/compiler-cli ^16` - the strict tilde is kept for house reproducibility. Its `tailwindcss` peer is optional, so the plain `npm install` stays clean.
+* `@angular-eslint/*` bumped from ~15.2.1 to ~16.3.1 (the latest 16.x). Its eslint peer is still `^7.20||^8`, and the plugin depends on `@typescript-eslint/utils 5.62.0` internally, so eslint ~8.57.1 and @typescript-eslint ~5.62.0 are unchanged and `.eslintrc.json` needs no edits.
+* The `NODE_OPTIONS=--openssl-legacy-provider` workaround stays: build-angular 16.2.16 pins webpack 5.94.0, and webpack 5 still defaults `output.hashFunction` to md4 (xxhash64 only via `experiments.futureDefaults`).
+* The official v16 migrations are all N/A here: `remove-default-project-option` (no `defaultProject` - removed in 0.18.0), `replace-default-collection-option` (no `defaultCollection`) and `update-server-builder-config` (no server builder). No source changes are needed - the v15 karma-main-file state carries over. All 73 specs pass unchanged.
+
