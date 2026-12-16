@@ -995,3 +995,20 @@
 * The `NODE_OPTIONS=--openssl-legacy-provider` workaround stays: build-angular 16.2.16 pins webpack 5.94.0, and webpack 5 still defaults `output.hashFunction` to md4 (xxhash64 only via `experiments.futureDefaults`).
 * The official v16 migrations are all N/A here: `remove-default-project-option` (no `defaultProject` - removed in 0.18.0), `replace-default-collection-option` (no `defaultCollection`) and `update-server-builder-config` (no server builder). No source changes are needed - the v15 karma-main-file state carries over. All 73 specs pass unchanged.
 
+# 0.21.0 (2026-12-16)
+
+### Bug Fixes
+
+* none
+
+### Features
+
+* Updated the library to Angular 17. The published package now declares `peerDependencies` on `@angular/core`, `@angular/common` and `@angular/forms` (`^17.0.0`).
+* Toolchain: TypeScript ~5.2.2 (the peer-floor minor - every v17 build tool peers `>=5.2 <5.5`, and TypeScript <5.2 is no longer supported), Angular CLI ~17.3.17, ng-packagr 17 (17.3.0). The framework packages are ~17.3.0 (the last 17.x minor; installs 17.3.12).
+* zone.js is bumped from ~0.13.3 to ~0.14.10 - the `@angular/core` 17 peer range is narrowed to `~0.14.0` (the 16-era `~0.13.0` is gone, so 0.13 is no longer installable). The 0.14.10 exports map drops the 0.13-era `dist/` shim (deep `zone.js/dist/*` imports are no longer allowed) but keeps the entry points this repo uses (`zone.js`, `zone.js/testing`, `zone.js/plugins/*`) - the repo only imports the top-level `zone.js` and `zone.js/testing`. rxjs ~6.5.4 is unchanged - it stays within the `^6.5.3 || ^7.4.0` peer range.
+* No Angular Package Format change on the ng-packagr 17 line (its only 17.0.0 breaking change is the TypeScript 5.2 floor): the dist keeps the APF-v16 shape from 0.20.0 - a single `fesm2022` bundle (`module` points at it) plus `typings`/`index.d.ts`, the `exports` map and `sideEffects: false`. tslib `^2.3.0` remains the only dependency.
+* `IMyOptions.minYear`/`maxYear` are now typed `number` instead of the `Year` enum (a `min`/`max` sentinel, 1000/9999): the TypeScript 5.0 enum overhaul no longer accepts out-of-domain numeric literals in enum-typed positions, so option objects like `minYear: 1971` would not compile under TS 5.x - `number` is what the library already treats these options as at runtime (clamped to [1000, 9999]), the widening keeps arbitrary-year assignment working for TS 5.x consumers, and the `Year` enum stays exported.
+* `@angular-eslint/*` bumped from ~16.3.1 to ~17.5.3 (the latest stable 17.x). Its eslint peer is still `^7.20||^8`, so eslint ~8.57.1 is unchanged; @typescript-eslint is bumped from ~5.62.0 to ~7.11.0 to match the plugin's internal `@typescript-eslint/utils 7.11.0` (house pattern: pin exactly the plugin's internal utils version; 7.11.0 peers eslint `^8.56.0`), and `.eslintrc.json` needs no edits.
+* The `NODE_OPTIONS=--openssl-legacy-provider` workaround stays: build-angular 17.3.17 pins webpack 5.94.0 - the same md4-defaulting version as build-angular 16.2.16.
+* Node 16 is dropped: the v17 toolchain engines are `^18.13.0 || >=20.9.0`; the repo and the CI workflow run Node 22, in range.
+* Official v17 migrations: `update-workspace-config` applied by hand (`browserTarget` -> `buildTarget` on the serve and extract-i18n targets - 3 sites in `angular.json`); the two `@nguniversal` migrations and `add-browser-sync-dependency` are N/A (no `@nguniversal` usage, no ssr-dev-server target); the optional `use-application-builder` migration is declined (the webpack `browser` builder stays). The remaining v17 breaking changes are all N/A here: no `ngSwitch` (the strict-equality change), no signals (the `WritableSignal.mutate` removal), no router/hydration usage, no `OnPush` components (the dynamically-created calendar component is unaffected), and `REMOVE_STYLES_ON_COMPONENT_DESTROY` now defaults to `true` - the 73-spec suite passes unchanged.

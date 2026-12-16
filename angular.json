@@ -60,10 +60,10 @@
           "options": {},
           "configurations": {
             "production": {
-              "browserTarget": "angular-mydatepicker-example:build:production"
+              "buildTarget": "angular-mydatepicker-example:build:production"
             },
             "development": {
-              "browserTarget": "angular-mydatepicker-example:build:development"
+              "buildTarget": "angular-mydatepicker-example:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -71,7 +71,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "angular-mydatepicker-example:build"
+            "buildTarget": "angular-mydatepicker-example:build"
           }
         },
         "test": {
