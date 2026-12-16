@@ -11,6 +11,7 @@ import {ActiveView} from "../../enums/active-view.enum";
 import {OPTS, DATES, WEEK_DAYS, SELECTED_DATE, SELECTED_DATE_RANGE} from "../../constants/constants";
 
 @Component({
+  standalone: false,
   selector: "lib-day-view",
   templateUrl: "./day-view.component.html",
   providers: [UtilService],

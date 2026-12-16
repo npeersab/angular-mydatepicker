@@ -25,6 +25,7 @@ import {DOT, UNDER_LINE, D, M, Y, DATE_ROW_COUNT, DATE_COL_COUNT, MONTH_ROW_COUN
   SU, MO, TU, WE, TH, FR, SA, EMPTY_STR, CLICK, STYLE, MY_DP_ANIMATION, ANIMATION_NAMES, IN, OUT, TABINDEX, TD_SELECTOR, ZERO_STR, YEAR_SEPARATOR} from "../../constants/constants";
 
 @Component({
+  standalone: false,
   selector: "lib-angular-mydatepicker-calendar",
   templateUrl: './calendar.component.html',
   styleUrls: ['../../css/angular-mydatepicker.style.css'],

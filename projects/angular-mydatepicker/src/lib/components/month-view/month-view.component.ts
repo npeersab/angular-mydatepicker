@@ -7,6 +7,7 @@ import {UtilService} from "../../services/angular-mydatepicker.util.service";
 import {OPTS, MONTHS} from "../../constants/constants";
 
 @Component({
+  standalone: false,
   selector: "lib-month-view",
   templateUrl: "./month-view.component.html",
   providers: [UtilService],

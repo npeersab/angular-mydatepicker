@@ -4,6 +4,7 @@ import {UtilService} from "../../services/angular-mydatepicker.util.service";
 import {OPTS, SPACE_STR, EMPTY_STR} from "../../constants/constants";
 
 @Component({
+  standalone: false,
   selector: "lib-footer-bar",
   templateUrl: "./footer-bar.component.html",
   providers: [UtilService],

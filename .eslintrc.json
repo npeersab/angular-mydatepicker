@@ -10,7 +10,8 @@
         "plugin:@typescript-eslint/recommended"
       ],
       "rules": {
-        "@angular-eslint/use-lifecycle-interface": "error"
+        "@angular-eslint/use-lifecycle-interface": "error",
+        "@angular-eslint/prefer-standalone": "off"
       }
     },
     {

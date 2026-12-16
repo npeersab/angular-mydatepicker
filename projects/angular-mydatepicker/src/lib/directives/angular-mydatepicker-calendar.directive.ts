@@ -1,6 +1,7 @@
 import {Directive, ElementRef, AfterViewInit, Input} from "@angular/core";
 
 @Directive({
+  standalone: false,
   selector: "[libAngularMyDatePickerCalendar]"
 })
 export class AngularMyDatePickerCalendarDirective implements AfterViewInit {

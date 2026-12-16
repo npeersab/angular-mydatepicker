@@ -30,6 +30,7 @@ function getTodayDate(): string {
 }
 
 @Component({
+  standalone: false,
   template: '<input style="width: 400px;" class="myDateInput" type="{{inputType}}" id="myDateInput" [options]="options" name="mydate" angular-mydatepicker #dp="angular-mydatepicker" />'
 })
 class AngularMyDatepickerTestComponent {

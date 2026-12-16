@@ -3,6 +3,7 @@ import {FormGroup, FormBuilder, Validators} from '@angular/forms';
 import {IAngularMyDpOptions, IMyDateModel, AngularMyDatePickerDirective} from '../../../projects/angular-mydatepicker/src/public-api';
 
 @Component({
+  standalone: false,
   selector: 'date-picker-reactive-forms',
   templateUrl: './date-picker-reactive-forms.html',
   styleUrls: ['./date-picker-reactive-forms.css']

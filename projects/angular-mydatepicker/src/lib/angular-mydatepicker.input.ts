@@ -37,6 +37,7 @@ const NGX_DP_VALIDATORS = {
 };
 
 @Directive({
+  standalone: false,
   selector: "[angular-mydatepicker]",
   exportAs: "angular-mydatepicker",
   providers: [UtilService, LocaleService, DefaultConfigService, NGX_DP_VALUE_ACCESSOR, NGX_DP_VALIDATORS]

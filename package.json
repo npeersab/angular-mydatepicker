@@ -1,6 +1,6 @@
 {
   "name": "angular-mydatepicker-example",
-  "version": "0.22.0",
+  "version": "0.23.0",
   "description": "Angular datepicker and date range picker",
   "homepage": "https://npeersab.github.io/angular-mydatepicker/",
   "keywords": [
@@ -29,26 +29,26 @@
   },
   "private": true,
   "dependencies": {
-    "@angular/common": "~18.2.0",
-    "@angular/compiler": "~18.2.0",
-    "@angular/core": "~18.2.0",
-    "@angular/forms": "~18.2.0",
-    "@angular/platform-browser": "~18.2.0",
-    "@angular/platform-browser-dynamic": "~18.2.0",
+    "@angular/common": "~19.2.0",
+    "@angular/compiler": "~19.2.0",
+    "@angular/core": "~19.2.0",
+    "@angular/forms": "~19.2.0",
+    "@angular/platform-browser": "~19.2.0",
+    "@angular/platform-browser-dynamic": "~19.2.0",
     "core-js": "^2.5.4",
     "rxjs": "~6.5.4",
     "tslib": "^2.3.0",
-    "zone.js": "~0.14.10"
+    "zone.js": "~0.15.0"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "~18.2.21",
-    "@angular-eslint/builder": "~18.4.3",
-    "@angular-eslint/eslint-plugin": "~18.4.3",
-    "@angular-eslint/eslint-plugin-template": "~18.4.3",
-    "@angular-eslint/template-parser": "~18.4.3",
-    "@angular/cli": "~18.2.21",
-    "@angular/compiler-cli": "~18.2.0",
-    "@angular/language-service": "~18.2.0",
+    "@angular-devkit/build-angular": "~19.2.27",
+    "@angular-eslint/builder": "~19.8.1",
+    "@angular-eslint/eslint-plugin": "~19.8.1",
+    "@angular-eslint/eslint-plugin-template": "~19.8.1",
+    "@angular-eslint/template-parser": "~19.8.1",
+    "@angular/cli": "~19.2.27",
+    "@angular/compiler-cli": "~19.2.0",
+    "@angular/language-service": "~19.2.0",
     "@types/jasmine": "~3.8.0",
     "@types/jasminewd2": "~2.0.3",
     "@types/node": "^12.11.1",
@@ -64,10 +64,10 @@
     "karma-coverage": "~2.0.3",
     "karma-jasmine": "~4.0.0",
     "karma-jasmine-html-reporter": "~1.4.2",
-    "ng-packagr": "~18.2.0",
+    "ng-packagr": "~19.2.0",
     "protractor": "~7.0.0",
     "ts-node": "~8.3.0",
     "tslib": "^2.3.0",
-    "typescript": "~5.4.5"
+    "typescript": "~5.5.4"
   }
 }
