@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, OnChanges, AfterViewInit, Output, SimpleChanges, ViewEncapsulation} from "@angular/core";
+import {Component, ChangeDetectionStrategy, EventEmitter, Input, OnChanges, AfterViewInit, Output, SimpleChanges, ViewEncapsulation} from "@angular/core";
 import {IMyCalendarYear} from "../../interfaces/my-calendar-year.interface";
 import {IMyOptions} from "../../interfaces/my-options.interface";
 import {KeyCode} from "../../enums/key-code.enum";
@@ -8,6 +8,7 @@ import {YEARS, OPTS} from "../../constants/constants";
 
 @Component({
   standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: "lib-year-view",
   templateUrl: "./year-view.component.html",
   providers: [UtilService],

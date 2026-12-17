@@ -1,7 +1,8 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
-    "baseUrl": "./",
+    "strict": false,
+    "skipLibCheck": true,
     "outDir": "./dist/out-tsc",
     "sourceMap": true,
     "declaration": false,
@@ -19,10 +20,10 @@
     ],
     "paths": {
       "@npeersab/angular-mydatepicker": [
-        "dist/angular-mydatepicker"
+        "./dist/angular-mydatepicker"
       ],
       "@npeersab/angular-mydatepicker/*": [
-        "dist/angular-mydatepicker/*"
+        "./dist/angular-mydatepicker/*"
       ]
     }
   }

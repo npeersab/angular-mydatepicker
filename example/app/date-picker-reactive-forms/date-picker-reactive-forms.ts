@@ -1,9 +1,10 @@
-import {Component, OnInit, Renderer2, ViewChild, ChangeDetectorRef} from '@angular/core';
+import {Component, ChangeDetectionStrategy, OnInit, Renderer2, ViewChild, ChangeDetectorRef} from '@angular/core';
 import {FormGroup, FormBuilder, Validators} from '@angular/forms';
 import {IAngularMyDpOptions, IMyDateModel, AngularMyDatePickerDirective} from '../../../projects/angular-mydatepicker/src/public-api';
 
 @Component({
   standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'date-picker-reactive-forms',
   templateUrl: './date-picker-reactive-forms.html',
   styleUrls: ['./date-picker-reactive-forms.css']

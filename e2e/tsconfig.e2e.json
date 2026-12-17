@@ -5,6 +5,7 @@
     "module": "commonjs",
     "moduleResolution": "node",
     "target": "es5",
+    "ignoreDeprecations": "6.0",
     "types": [
       "jasmine",
       "jasminewd2",

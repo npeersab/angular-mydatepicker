@@ -1,8 +1,9 @@
-import {Component, OnInit, ViewChild} from '@angular/core';
+import {Component, ChangeDetectionStrategy, OnInit, ViewChild} from '@angular/core';
 import {AngularMyDatePickerDirective, DefaultView, IAngularMyDpOptions, IMyCalendarViewChanged, IMyDate, IMyDateModel, IMyDefaultMonth, IMyInputFieldChanged, IMyMarkedDate, IMyRangeDateSelection, CalAnimation, ActiveView} from '../../../projects/angular-mydatepicker/src/public-api';
 
 @Component({
   standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'date-picker-ngmodel',
   templateUrl: './date-picker-ngmodel.html',
   styleUrls: ['./date-picker-ngmodel.css']

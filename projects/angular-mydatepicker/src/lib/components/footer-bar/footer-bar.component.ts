@@ -1,10 +1,11 @@
-import {Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewEncapsulation} from "@angular/core";
+import {Component, ChangeDetectionStrategy, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewEncapsulation} from "@angular/core";
 import {IMyOptions} from "../../interfaces/my-options.interface";
 import {UtilService} from "../../services/angular-mydatepicker.util.service";
 import {OPTS, SPACE_STR, EMPTY_STR} from "../../constants/constants";
 
 @Component({
   standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: "lib-footer-bar",
   templateUrl: "./footer-bar.component.html",
   providers: [UtilService],
