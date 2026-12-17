@@ -534,10 +534,10 @@ In order the following commands work you need a __git client__ and __npm__.
   1. __npm run build-lib__
   2. __cd dist/angular-mydatepicker__
   3. __npm pack__
-    * local installation package is created to the __dist/angular-mydatepicker__ folder. For example: __npeersab-angular-mydatepicker-0.26.0.tgz__
+    * local installation package is created to the __dist/angular-mydatepicker__ folder. For example: __npeersab-angular-mydatepicker-0.26.1.tgz__
 
 * Install local __npm__ package to your project:
-  1. __npm install path_to_folder/npeersab-angular-mydatepicker-0.26.0.tgz__
+  1. __npm install path_to_folder/npeersab-angular-mydatepicker-0.26.1.tgz__
 
 ## Demo
 Online demo (Angular 22 version, this fork) is [here](https://npeersab.github.io/angular-mydatepicker/).

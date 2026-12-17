@@ -1102,3 +1102,15 @@
 * Node support: the v22 toolchain engines are `^22.22.3 || ^24.15.0 || >=26.0.0` (CLI and core identical) - Node 20 is dropped; the repo and the CI workflow run Node 22 (22.23.2), in range.
 * The `NODE_OPTIONS=--openssl-legacy-provider` convention stays: build-angular 22.3.2 pins webpack 5.112.2, which still defaults `output.hashFunction` to md4 - implemented through an embedded WebAssembly module, OpenSSL-independent - so the flag remains an inert safety net, kept for consistency with previous releases.
 * Official v22 migrations: evaluated by hand (`ng update` is never run) - no official schematic applies to this codebase; every breaking change is handled manually as above. The single safe-navigation `?.` site (`calendar.component.html`, `opts.stylesData?.selector || ''`) is behavior-neutral under the null-to-undefined semantics (the `|| ''` fallback) - no `$safeNavigationMigration` wrapper, and no `?.`/`??` compiler diagnostics (NG8107/NG8102) fired at any gate. All other v22 removals are grep-verified N/A: `createNgModuleRef`, `checkNoChanges`, `provideRoutes`, Hammer, the `@angular/upgrade` lib accessors, `ComponentFactory` as a type. The 73-spec suite passes (ChromeHeadless 159), the demo production build is green, and a browser smoke verified the popup - grid - date-select - input-update - auto-close path with 0 console errors/warnings.
+
+# 0.26.1 (2026-12-17)
+
+### Bug Fixes
+
+* README: fixed the malformed npm version badge URL - the `style=flat-square` parameter was appended with `?` instead of `&`, so the badge never rendered in the flat style.
+* README: the browser support table no longer lists IE11 as tested (Angular dropped IE11 support in v13; it is only supported on the legacy 0.16.x-and-earlier releases) - a footnote now records this.
+* README: fixed a "You can can" typo and updated the local-package example to the scoped tarball name (`npeersab-angular-mydatepicker-0.26.1.tgz`).
+
+### Features
+
+* README: added a Quick start section (minimal ngModel example), a Standalone components install path, a migration guide from the original `angular-mydatepicker` package and a table of contents; the installation note now states the Node.js requirement. The library code is unchanged from 0.26.0 - this release republishes the package with the improved README.
