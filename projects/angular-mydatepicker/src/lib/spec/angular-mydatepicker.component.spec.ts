@@ -2,7 +2,7 @@ import {waitForAsync, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {FormsModule} from '@angular/forms';
 import {By} from '@angular/platform-browser';
-import {Component, DebugElement, ViewChild} from '@angular/core';
+import {Component, DebugElement, ViewChild, provideZoneChangeDetection} from '@angular/core';
 import {AngularMyDatePickerModule} from '../angular-mydatepicker.module';
 import {AngularMyDatePickerDirective} from '../angular-mydatepicker.input';
 import {IAngularMyDpOptions, IMyOptions} from '../interfaces/my-options.interface';
@@ -91,7 +91,7 @@ describe('AngularMyDatePickerComponent', () => {
     TestBed.configureTestingModule({
       declarations: [AngularMyDatepickerTestComponent],
       imports: [FormsModule, AngularMyDatePickerModule],
-      providers: []
+      providers: [provideZoneChangeDetection()]
     });
     fixture = TestBed.createComponent(AngularMyDatepickerTestComponent);
     comp = fixture.componentInstance;
