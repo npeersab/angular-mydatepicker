@@ -1,4 +1,40 @@
 <div>
+  <div class="demo-picker-row">
+    <form>
+      <div class="input-group demo-input-group">
+        <input class="form-control" placeholder="{{!myDatePickerOptions.dateRange ? 'Select a date' : 'Select a date range'}}" angular-mydatepicker name="mydate"
+               [(ngModel)]="model" [options]="myDatePickerOptions" [defaultMonth]="defMonth" [locale]="locale" #dp="angular-mydatepicker"
+               (dateChanged)="onDateChanged($event)" (calendarViewChanged)="onCalendarViewChanged($event)"
+               (calendarToggle)="onCalendarToggle($event)" (inputFieldChanged)="onInputFieldChanged($event)"
+               (rangeDateSelection)="onRangeDateSelection($event)" (viewActivated)="onViewActivated($event)"
+               [attr.disabled]="disabled?'':null" autocomplete="off"/>
+        <div class="input-group-append">
+          <button type="button" class="btn btn-secondary" (click)="dp.clearDate()">
+            <i class="fa fa-close"></i>
+          </button>
+        </div>
+        <div class="input-group-append">
+          <button type="button" class="btn btn-secondary" (click)="dp.toggleCalendar()">
+            <i class="fa fa-calendar-o"></i>
+          </button>
+        </div>
+      </div>
+    </form>
+    <div *ngIf="inputText !== ''" class="demo-status" [ngClass]="{'okDate': validDate && selectedTextNormal.length, 'invalidDate': !validDate}">
+      <span *ngIf="validDate">{{selectedTextNormal}}</span>
+      <span *ngIf="!validDate">Invalid date</span>
+    </div>
+  </div>
+
+  <div class="demo-actions">
+    <button type="button" class="btn btn-sm btn-outline-secondary" (click)="dp.toggleCalendar()">Toggle</button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" (click)="dp.openCalendar()">Open</button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" (click)="dp.closeCalendar()">Close</button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" (click)="clearDate()">Clear</button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" (click)="setDate()">Set date</button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" (click)="setDateRange()">Set date range</button>
+  </div>
+
   <fieldset class="demo-fieldset">
     <legend>Input &amp; popup</legend>
     <div class="demo-options-grid">
@@ -162,41 +198,5 @@
       </label>
     </div>
   </fieldset>
-
-  <div class="demo-actions">
-    <button type="button" class="btn btn-sm btn-outline-secondary" (click)="dp.toggleCalendar()">Toggle</button>
-    <button type="button" class="btn btn-sm btn-outline-secondary" (click)="dp.openCalendar()">Open</button>
-    <button type="button" class="btn btn-sm btn-outline-secondary" (click)="dp.closeCalendar()">Close</button>
-    <button type="button" class="btn btn-sm btn-outline-secondary" (click)="clearDate()">Clear</button>
-    <button type="button" class="btn btn-sm btn-outline-secondary" (click)="setDate()">Set date</button>
-    <button type="button" class="btn btn-sm btn-outline-secondary" (click)="setDateRange()">Set date range</button>
-  </div>
-
-  <div class="demo-picker-row">
-    <form>
-      <div class="input-group demo-input-group">
-        <input class="form-control" placeholder="{{!myDatePickerOptions.dateRange ? 'Select a date' : 'Select a date range'}}" angular-mydatepicker name="mydate"
-               [(ngModel)]="model" [options]="myDatePickerOptions" [defaultMonth]="defMonth" [locale]="locale" #dp="angular-mydatepicker"
-               (dateChanged)="onDateChanged($event)" (calendarViewChanged)="onCalendarViewChanged($event)"
-               (calendarToggle)="onCalendarToggle($event)" (inputFieldChanged)="onInputFieldChanged($event)"
-               (rangeDateSelection)="onRangeDateSelection($event)" (viewActivated)="onViewActivated($event)"
-               [attr.disabled]="disabled?'':null" autocomplete="off"/>
-        <div class="input-group-append">
-          <button type="button" class="btn btn-secondary" (click)="dp.clearDate()">
-            <i class="fa fa-close"></i>
-          </button>
-        </div>
-        <div class="input-group-append">
-          <button type="button" class="btn btn-secondary" (click)="dp.toggleCalendar()">
-            <i class="fa fa-calendar-o"></i>
-          </button>
-        </div>
-      </div>
-    </form>
-    <div *ngIf="inputText !== ''" class="demo-status" [ngClass]="{'okDate': validDate && selectedTextNormal.length, 'invalidDate': !validDate}">
-      <span *ngIf="validDate">{{selectedTextNormal}}</span>
-      <span *ngIf="!validDate">Invalid date</span>
-    </div>
-  </div>
 
 </div>
