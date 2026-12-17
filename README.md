@@ -1,10 +1,10 @@
-<img src="https://raw.githubusercontent.com/kekeh/angular-mydatepicker/gh-pages/.images/wiki-footer-img.png" width="100%">
+<img src="https://raw.githubusercontent.com/npeersab/angular-mydatepicker/gh-pages/.images/wiki-footer-img.png" width="100%">
 
-Screenshots using [predefined styles](https://github.com/kekeh/angular-mydatepicker/wiki/color-theme-(grey)) and the [markDates](https://github.com/kekeh/angular-mydatepicker/wiki/usage-of-markDates-option) option. The predefined styles and some of the options can be tested [here](https://kekeh.github.io/angular-mydatepicker).
+Screenshots using [predefined styles](https://github.com/npeersab/angular-mydatepicker/wiki/color-theme-(grey)) and the [markDates](https://github.com/npeersab/angular-mydatepicker/wiki/usage-of-markDates-option) option. The predefined styles and some of the options can be tested [here](https://npeersab.github.io/angular-mydatepicker).
 
-![](https://raw.githubusercontent.com/kekeh/angular-mydatepicker/gh-pages/.images/dateView.png)
-![](https://raw.githubusercontent.com/kekeh/angular-mydatepicker/gh-pages/.images/monthView.png)
-![](https://raw.githubusercontent.com/kekeh/angular-mydatepicker/gh-pages/.images/yearView.png)
+![](https://raw.githubusercontent.com/npeersab/angular-mydatepicker/gh-pages/.images/dateView.png)
+![](https://raw.githubusercontent.com/npeersab/angular-mydatepicker/gh-pages/.images/monthView.png)
+![](https://raw.githubusercontent.com/npeersab/angular-mydatepicker/gh-pages/.images/yearView.png)
 
 
 **Angular datepicker and date range picker**
@@ -13,7 +13,7 @@ Screenshots using [predefined styles](https://github.com/kekeh/angular-mydatepic
 [![codecov](https://codecov.io/gh/npeersab/angular-mydatepicker/branch/master/graph/badge.svg)](https://codecov.io/gh/npeersab/angular-mydatepicker)
 [![npm](https://img.shields.io/npm/v/%40npeersab%2Fangular-mydatepicker.svg?maxAge=2592000?style=flat-square)](https://www.npmjs.com/package/@npeersab/angular-mydatepicker)
 [![npm](https://img.shields.io/npm/dt/%40npeersab%2Fangular-mydatepicker.svg)](https://www.npmjs.com/package/@npeersab/angular-mydatepicker)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/kekeh/angular-mydatepicker/blob/master/LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/npeersab/angular-mydatepicker/blob/master/LICENSE)
 
 > **Fork notice:** This project is a fork of [kekeh/angular-mydatepicker](https://github.com/kekeh/angular-mydatepicker). All credit for the original datepicker library belongs to its author, [kekeh](https://github.com/kekeh). This fork maintains the Angular 22 compatible release line, published as [@npeersab/angular-mydatepicker](https://www.npmjs.com/package/@npeersab/angular-mydatepicker).
 
@@ -56,7 +56,7 @@ Online demo is [here](https://npeersab.github.io/angular-mydatepicker/) (Angular
 ### Main features
 
 * no dependencies to other libraries
-* currently localized to 47 [languages](https://github.com/kekeh/angular-mydatepicker#locale-attribute)
+* currently localized to 47 [languages](https://github.com/npeersab/angular-mydatepicker#locale-attribute)
 * datepicker
 * date range picker
 * popup mode
@@ -66,9 +66,9 @@ Online demo is [here](https://npeersab.github.io/angular-mydatepicker/) (Angular
 * animation of calendar (open/close)
 * awesome configuration possibilities 
   * easily set styles to the component which are in line with your page theme
-    * calendar ([example](https://github.com/kekeh/angular-mydatepicker/wiki/color-theme-(blue)))
-    * input box and input box controls ([bootstrap 4 and font-awesome example](https://github.com/kekeh/angular-mydatepicker/wiki/bootstrap-4-and-font-awesome-example))
-  * 50 [options](https://github.com/kekeh/angular-mydatepicker#options-attribute)
+    * calendar ([example](https://github.com/npeersab/angular-mydatepicker/wiki/color-theme-(blue)))
+    * input box and input box controls ([bootstrap 4 and font-awesome example](https://github.com/npeersab/angular-mydatepicker/wiki/bootstrap-4-and-font-awesome-example))
+  * 50 [options](https://github.com/npeersab/angular-mydatepicker#options-attribute)
     * change value of any option dynamically
 * well tested
   * coverage [report](https://codecov.io/gh/npeersab/angular-mydatepicker)
@@ -84,7 +84,7 @@ Source code of the component is in the [projects/angular-mydatepicker/src](https
 
 ## Code examples
 
-Code examples are [here](https://github.com/kekeh/angular-mydatepicker/wiki).
+Code examples are [here](https://github.com/npeersab/angular-mydatepicker/wiki).
 
 
 ## Installation
@@ -127,44 +127,44 @@ Use one of the following two options.
 In this option the __ngModel__ binding is used.
 
 Examples:
-* [bootstrap 4 and font awesome example](https://github.com/kekeh/angular-mydatepicker/wiki/bootstrap-4-and-font-awesome-example)
-* [own style in input box (no bootstrap)](https://github.com/kekeh/angular-mydatepicker/wiki/Own-style-in-input-box-(no-bootstrap))
-* [example application](https://github.com/kekeh/angular-mydatepicker/tree/master/example/app/date-picker-ngmodel)
+* [bootstrap 4 and font awesome example](https://github.com/npeersab/angular-mydatepicker/wiki/bootstrap-4-and-font-awesome-example)
+* [own style in input box (no bootstrap)](https://github.com/npeersab/angular-mydatepicker/wiki/Own-style-in-input-box-(no-bootstrap))
+* [example application](https://github.com/npeersab/angular-mydatepicker/tree/master/example/app/date-picker-ngmodel)
 
 
 There are two ways to initialize date or date range to the model.
 
 Examples:
-* [initialize date model (single date mode)](https://github.com/kekeh/angular-mydatepicker/wiki/initialize-date-model-(single-date-mode))
-* [initialize date model (date range mode)](https://github.com/kekeh/angular-mydatepicker/wiki/initialize-date-model-(date-range-mode))
+* [initialize date model (single date mode)](https://github.com/npeersab/angular-mydatepicker/wiki/initialize-date-model-(single-date-mode))
+* [initialize date model (date range mode)](https://github.com/npeersab/angular-mydatepicker/wiki/initialize-date-model-(date-range-mode))
   
 ### 2. Reactive forms
 
 In this option the value accessor of reactive forms is used.
 
 Examples:
-* [reactive forms (bootstrap 4 and font awesome)](https://github.com/kekeh/angular-mydatepicker/wiki/reactive-forms-(bootstrap-4-and-font-awesome))
-* [example application](https://github.com/kekeh/angular-mydatepicker/tree/master/example/app/date-picker-reactive-forms)
+* [reactive forms (bootstrap 4 and font awesome)](https://github.com/npeersab/angular-mydatepicker/wiki/reactive-forms-(bootstrap-4-and-font-awesome))
+* [example application](https://github.com/npeersab/angular-mydatepicker/tree/master/example/app/date-picker-reactive-forms)
 
 
 ## Attributes
 
 ### options attribute
 
-The [options](https://github.com/kekeh/angular-mydatepicker/wiki/options-attribute) attribute is a type of [IAngularMyDpOptions](https://github.com/kekeh/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-options.interface.ts). It has the following optional properties.
+The [options](https://github.com/npeersab/angular-mydatepicker/wiki/options-attribute) attribute is a type of [IAngularMyDpOptions](https://github.com/npeersab/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-options.interface.ts). It has the following optional properties.
 
 | Option         | Default        | Type | Description |
 | :------------- | :------------- | :----| :---------- |
 | __dateRange__   | false | boolean | Date picker mode (date picker or date range picker). |
-| __inline__   | false | boolean | Normal mode or inline mode. If __inline__ mode is used, set the input box __type__ attribute to __hidden__ and this option to __true__. [Here](https://github.com/kekeh/angular-mydatepicker/blob/master/example/app/date-picker-inline/date-picker-inline.html#L10) is an example.|
-| __dayLabels__     | {su: 'Sun', mo: 'Mon', tu: 'Tue', we: 'Wed', th: 'Thu', fr: 'Fri', sa: 'Sat'} | [IMyDayLabels](https://github.com/kekeh/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-day-labels.interface.ts) | Day labels visible on the selector. |
-| __monthLabels__   | { 1: 'Jan', 2: 'Feb', 3: 'Mar', 4: 'Apr', 5: 'May', 6: 'Jun', 7: 'Jul', 8: 'Aug', 9: 'Sep', 10: 'Oct', 11: 'Nov', 12: 'Dec' } | [IMyMonthLabels](https://github.com/kekeh/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-month-labels.interface.ts) | Month labels visible on the selector. |
+| __inline__   | false | boolean | Normal mode or inline mode. If __inline__ mode is used, set the input box __type__ attribute to __hidden__ and this option to __true__. [Here](https://github.com/npeersab/angular-mydatepicker/blob/master/example/app/date-picker-inline/date-picker-inline.html#L10) is an example.|
+| __dayLabels__     | {su: 'Sun', mo: 'Mon', tu: 'Tue', we: 'Wed', th: 'Thu', fr: 'Fri', sa: 'Sat'} | [IMyDayLabels](https://github.com/npeersab/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-day-labels.interface.ts) | Day labels visible on the selector. |
+| __monthLabels__   | { 1: 'Jan', 2: 'Feb', 3: 'Mar', 4: 'Apr', 5: 'May', 6: 'Jun', 7: 'Jul', 8: 'Aug', 9: 'Sep', 10: 'Oct', 11: 'Nov', 12: 'Dec' } | [IMyMonthLabels](https://github.com/npeersab/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-month-labels.interface.ts) | Month labels visible on the selector. |
 | __dateFormat__    | yyyy-mm-dd | string |  Date format on the selection area and the callback. For example: __d.m.yyyy__, __dd.mm.yyyy__, __yyyy-m-d__, __yyyy-mm-dd__, __d mmm yyyy__, __dd mmm yyyy__, __d## of mmm yyyy__ (d = Day not leading zero, dd = Day with leading zero, d## = Ordinal dates for example 3rd, m = Month not leading zero, mm = Month with leading zero, mmm = Month as a text, yyyy = Year four digit) |
-| __defaultView__    | date | [DefaultView](https://github.com/kekeh/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/enums/default-view.enum.ts) | Calendar opens to this view (date, month or year).|
+| __defaultView__    | date | [DefaultView](https://github.com/npeersab/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/enums/default-view.enum.ts) | Calendar opens to this view (date, month or year).|
 | __firstDayOfWeek__   | mo | string | First day of week on calendar. One of the following: __mo, tu, we, th, fr, sa, su__ |
 | __sunHighlight__   | true | boolean | Sunday red colored on calendar. |
 | __satHighlight__   | false | boolean | Saturday red colored on calendar. |
-| __highlightDates__   | no default value | Array<[IMyDate](https://github.com/kekeh/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-date.interface.ts)> | Dates red colored on calendar. Value of year or month can be zero. If it is zero it affects all years/months. For example: __[{year: 2019, month: 11, day: 14}, {year: 2019, month: 1, day: 15}]__ |
+| __highlightDates__   | no default value | Array<[IMyDate](https://github.com/npeersab/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-date.interface.ts)> | Dates red colored on calendar. Value of year or month can be zero. If it is zero it affects all years/months. For example: __[{year: 2019, month: 11, day: 14}, {year: 2019, month: 1, day: 15}]__ |
 | __markCurrentDay__   | true | boolean | Is current day (today) marked (underline) on calendar. |
 | __markCurrentMonth__   | true | boolean | Is current month marked (underline) on calendar. Can be used if __monthSelector = true__. |
 | __markCurrentYear__   | true | boolean | Is current year marked (underline) on calendar. Can be used if __yearSelector = true__. |
@@ -174,15 +174,15 @@ The [options](https://github.com/kekeh/angular-mydatepicker/wiki/options-attribu
 | __showWeekNumbers__   | false | boolean | Are week numbers visible or not on calendar. Can be used if __firstDayOfWeek = mo__. |
 | __selectorHeight__   | 266px | string | Selector height. |
 | __selectorWidth__   | 266px | string | Selector width. |
-| __disableUntil__   | no default value | [IMyDate](https://github.com/kekeh/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-date.interface.ts) | Disable dates backward starting from the given date. For example: __{year: 2019, month: 6, day: 26}__. To reset the existing __disableUntil__ value set: __{year: 0, month: 0, day: 0}__ |
-| __disableSince__   | no default value | [IMyDate](https://github.com/kekeh/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-date.interface.ts) | Disable dates forward starting from the given date. For example: __{year: 2019, month: 7, day: 22}__. To reset the existing __disableSince__ value set: __{year: 0, month: 0, day: 0}__ |
-| __disableDates__   | no default value | Array<[IMyDate](https://github.com/kekeh/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-date.interface.ts)> <br/> or <br/> Array<[IMyDisabledDates](https://github.com/kekeh/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-disabled-dates.interface.ts)> | Disable dates one by one. Array of disabled dates. For example: __[{year: 2019, month: 11, day: 14}, {year: 2019, month: 1, day: 15}]__. Or it is possible to disable dates by setting own style to __td__ element. For example: __[{dates: [{year: 2020, month: 5, day: 19}, {year: 2020, month: 5, day: 20}], styleClass: 'yoga'}]__. Value of __styleClass__ is name of CSS selector. The definition of the CSS selector have to be added to the __stylesData__ option. For example it is possible add a CSS __background-color__ to definition of this selector.<br/><br/>Value of year or month can be zero. If it is zero it affects all years/months. For example disable first day of every month: __[{year: 0, month: 0, day: 1}]__. To reset existing __disableDates__ value set empty array to it. Here is an [example](https://github.com/kekeh/angular-mydatepicker/wiki/usage-of-disableDates-option). |
-| __disableDateRanges__   | no default value | Array<[IMyDateRange](https://github.com/kekeh/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-date-range.interface.ts)> | Disable date ranges. For example: __[{begin: {year: 2019, month: 11, day: 14}, end: {year: 2019, month: 11, day: 20}}]__. To reset existing value of __disableDateRanges__ set empty array to it. |
+| __disableUntil__   | no default value | [IMyDate](https://github.com/npeersab/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-date.interface.ts) | Disable dates backward starting from the given date. For example: __{year: 2019, month: 6, day: 26}__. To reset the existing __disableUntil__ value set: __{year: 0, month: 0, day: 0}__ |
+| __disableSince__   | no default value | [IMyDate](https://github.com/npeersab/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-date.interface.ts) | Disable dates forward starting from the given date. For example: __{year: 2019, month: 7, day: 22}__. To reset the existing __disableSince__ value set: __{year: 0, month: 0, day: 0}__ |
+| __disableDates__   | no default value | Array<[IMyDate](https://github.com/npeersab/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-date.interface.ts)> <br/> or <br/> Array<[IMyDisabledDates](https://github.com/npeersab/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-disabled-dates.interface.ts)> | Disable dates one by one. Array of disabled dates. For example: __[{year: 2019, month: 11, day: 14}, {year: 2019, month: 1, day: 15}]__. Or it is possible to disable dates by setting own style to __td__ element. For example: __[{dates: [{year: 2020, month: 5, day: 19}, {year: 2020, month: 5, day: 20}], styleClass: 'yoga'}]__. Value of __styleClass__ is name of CSS selector. The definition of the CSS selector have to be added to the __stylesData__ option. For example it is possible add a CSS __background-color__ to definition of this selector.<br/><br/>Value of year or month can be zero. If it is zero it affects all years/months. For example disable first day of every month: __[{year: 0, month: 0, day: 1}]__. To reset existing __disableDates__ value set empty array to it. Here is an [example](https://github.com/npeersab/angular-mydatepicker/wiki/usage-of-disableDates-option). |
+| __disableDateRanges__   | no default value | Array<[IMyDateRange](https://github.com/npeersab/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-date-range.interface.ts)> | Disable date ranges. For example: __[{begin: {year: 2019, month: 11, day: 14}, end: {year: 2019, month: 11, day: 20}}]__. To reset existing value of __disableDateRanges__ set empty array to it. |
 | __disableWeekends__   | false | boolean | Disable weekends. (Saturday and Sunday). |
 | __disableWeekdays__   | no default value | Array< string > | Disable weekdays. Array of weekdays to disable. Weekdays are same strings as the __firstDayOfWeek__ option. For example: __['tu', 'we']__ which disables Tuesdays and Wednesdays. |
-| __enableDates__   | no default value | Array<[IMyDate](https://github.com/kekeh/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-date.interface.ts)> | Enable single dates one by one if the date is disabled. For example if you disable the date range and want to enable some dates in range. Array of enabled days. For example: __[{year: 2019, month: 11, day: 14}, {year: 2019, month: 1, day: 15}]__. Value of year or month can be zero. If it is zero it affects all years/months. For example enable first day of every month: __[{year: 0, month: 0, day: 1}]__. To reset existing __enableDates__ value set empty array to it. |
-| __markDates__   | no default value | Array<[IMyMarkedDates](https://github.com/kekeh/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-marked-dates.interface.ts)> | Mark dates for different colors or styles. For example: __[{dates: [{year: 2019, month: 11, day: 14}, {year: 2019, month: 12, day: 16}], color: '#004198', styleClass: 'karateDates'}, {dates: [{year: 2018, month: 10, day: 1}, {year: 2018, month: 11, day: 4}], color: 'green', styleClass: 'yogaDates'}]__. The __color__ property is optional. If it is given it adds a triangle to the upper left corner of the date. The __styleClass__ is optional. If it is given it changes the style of the __td__ element of the date. Value of the __styleClass__ is a CSS selector name. The definition of the CSS selector have to be added to the __stylesData__ option. For example it is possible add a CSS __background-color__ to definition of this selector. Both __color__ and __styleClass__ can be used at the same time. Here is an [example](https://github.com/kekeh/angular-mydatepicker/wiki/usage-of-markDates-option).<br/><br/>Value of year or month can be zero. If it is zero it affects all years/months. To reset existing value of __markDates__ set empty array to it. |
-| __markWeekends__   | no default value | [IMyMarkedDate](https://github.com/kekeh/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-marked-date.interface.ts) | Mark weekends (Saturday and Sunday). For example: __{marked: true, color: 'red'}__. Value of color can be any CSS color code. To reset existing value of __markWeekends__ set: __{marked: false, color: ''}__ |
+| __enableDates__   | no default value | Array<[IMyDate](https://github.com/npeersab/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-date.interface.ts)> | Enable single dates one by one if the date is disabled. For example if you disable the date range and want to enable some dates in range. Array of enabled days. For example: __[{year: 2019, month: 11, day: 14}, {year: 2019, month: 1, day: 15}]__. Value of year or month can be zero. If it is zero it affects all years/months. For example enable first day of every month: __[{year: 0, month: 0, day: 1}]__. To reset existing __enableDates__ value set empty array to it. |
+| __markDates__   | no default value | Array<[IMyMarkedDates](https://github.com/npeersab/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-marked-dates.interface.ts)> | Mark dates for different colors or styles. For example: __[{dates: [{year: 2019, month: 11, day: 14}, {year: 2019, month: 12, day: 16}], color: '#004198', styleClass: 'karateDates'}, {dates: [{year: 2018, month: 10, day: 1}, {year: 2018, month: 11, day: 4}], color: 'green', styleClass: 'yogaDates'}]__. The __color__ property is optional. If it is given it adds a triangle to the upper left corner of the date. The __styleClass__ is optional. If it is given it changes the style of the __td__ element of the date. Value of the __styleClass__ is a CSS selector name. The definition of the CSS selector have to be added to the __stylesData__ option. For example it is possible add a CSS __background-color__ to definition of this selector. Both __color__ and __styleClass__ can be used at the same time. Here is an [example](https://github.com/npeersab/angular-mydatepicker/wiki/usage-of-markDates-option).<br/><br/>Value of year or month can be zero. If it is zero it affects all years/months. To reset existing value of __markDates__ set empty array to it. |
+| __markWeekends__   | no default value | [IMyMarkedDate](https://github.com/npeersab/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-marked-date.interface.ts) | Mark weekends (Saturday and Sunday). For example: __{marked: true, color: 'red'}__. Value of color can be any CSS color code. To reset existing value of __markWeekends__ set: __{marked: false, color: ''}__ |
 | __alignSelectorRight__   | false | boolean | Align selector right. |
 | __openSelectorTopOfInput__   | false | boolean | Open selector top of input field. |
 | __closeSelectorOnDateSelect__ | true | boolean | Is selector closed or not on a date select. |
@@ -196,13 +196,13 @@ The [options](https://github.com/kekeh/angular-mydatepicker/wiki/options-attribu
 | __dateRangeDatesDelimiter__   | " - " | string | The delimiter of dates in a date range. |
 | __inputFieldValidation__   | true | boolean | Input field validation enabled or not after __blur__ event of input field. |
 | __showMonthNumber__   | true | boolean | Is month number shown or not on the month view. |
-| __todayTxt__   | empty string | string | Today footer text. This value comes also from locale [Locales](https://github.com/kekeh/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/services/angular-mydatepicker.locale.service.ts): If there is locale it is not necessary to add this property. Also the __showFooterToday__ option have to be __true__ in order to use this option. If you want to add only today date to the footer put empty string to the value of this option.|
+| __todayTxt__   | empty string | string | Today footer text. This value comes also from locale [Locales](https://github.com/npeersab/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/services/angular-mydatepicker.locale.service.ts): If there is locale it is not necessary to add this property. Also the __showFooterToday__ option have to be __true__ in order to use this option. If you want to add only today date to the footer put empty string to the value of this option.|
 | __showFooterToday__   | false | boolean | Is today footer shown or not. |
-| __calendarAnimation__   | no default value | [IMyCalendarAnimation](https://github.com/kekeh/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-calendar-animation.interface.ts) | The type of open (__in__) and close (__out__) animation of calendar. One of the following ([CalAnimation](https://github.com/kekeh/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/enums/cal-animation.enum.ts)) value: __None__, __Fade__, __ScaleTop__, __ScaleCenter__, __Rotate__,  __FlipDiagonal__ or __Own__. Try animations [here](https://kekeh.github.io/angular-mydatepicker/). Examples: [1](https://github.com/kekeh/angular-mydatepicker/wiki/calendar-animation) and [2](https://github.com/kekeh/angular-mydatepicker/wiki/define-own-calendar-animation).|
+| __calendarAnimation__   | no default value | [IMyCalendarAnimation](https://github.com/npeersab/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-calendar-animation.interface.ts) | The type of open (__in__) and close (__out__) animation of calendar. One of the following ([CalAnimation](https://github.com/npeersab/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/enums/cal-animation.enum.ts)) value: __None__, __Fade__, __ScaleTop__, __ScaleCenter__, __Rotate__,  __FlipDiagonal__ or __Own__. Try animations [here](https://npeersab.github.io/angular-mydatepicker/). Examples: [1](https://github.com/npeersab/angular-mydatepicker/wiki/calendar-animation) and [2](https://github.com/npeersab/angular-mydatepicker/wiki/define-own-calendar-animation).|
 | __viewChangeAnimation__   | true | boolean | Is view change animation enabled or not. |
-| __rtl__   | false | boolean | Is RTL enabled or not. Try RTL [here](https://kekeh.github.io/angular-mydatepicker/). |
-| __stylesData__   | no default value | [IMyStyles](https://github.com/kekeh/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-styles.interface.ts) | Overridden styles of the datepicker. [Here](https://github.com/kekeh/angular-mydatepicker/wiki/override-styles-multiple-date-pickers-on-same-page) is an example on how to use this option. See also [chapter](https://github.com/kekeh/angular-mydatepicker#override-styles-of-component) below. |
-| __divHostElement__   | no default value | [IMyDivHostElement](https://github.com/kekeh/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-div-host-element.interface.ts) | Div as a host element. In case of non-editable date field enable this option and put a __angular-mydatepicker__ directive inside a __div__ element. Placeholder text is an additional property of this option. Functionality is limited if this option is enabled. It is also possible to use input box and set it to __disabled__ to archieve non-editable date field. |
+| __rtl__   | false | boolean | Is RTL enabled or not. Try RTL [here](https://npeersab.github.io/angular-mydatepicker/). |
+| __stylesData__   | no default value | [IMyStyles](https://github.com/npeersab/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-styles.interface.ts) | Overridden styles of the datepicker. [Here](https://github.com/npeersab/angular-mydatepicker/wiki/override-styles-multiple-date-pickers-on-same-page) is an example on how to use this option. See also [chapter](https://github.com/npeersab/angular-mydatepicker#override-styles-of-component) below. |
+| __divHostElement__   | no default value | [IMyDivHostElement](https://github.com/npeersab/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-div-host-element.interface.ts) | Div as a host element. In case of non-editable date field enable this option and put a __angular-mydatepicker__ directive inside a __div__ element. Placeholder text is an additional property of this option. Functionality is limited if this option is enabled. It is also possible to use input box and set it to __disabled__ to archieve non-editable date field. |
 | __ariaLabelPrevMonth__   | Previous Month | string | Aria label text of previous month button. |
 | __ariaLabelNextMonth__   | Next Month | string | Aria label text of next month button. |
 
@@ -263,27 +263,27 @@ Currently supported languages are:
 
 The __locale__ options can be overridden by __options__ attribute.
 
-* a new locale data will be added to [this](https://github.com/kekeh/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/services/angular-mydatepicker.locale.service.ts)
+* a new locale data will be added to [this](https://github.com/npeersab/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/services/angular-mydatepicker.locale.service.ts)
 file. If you want to add a new locale create a pull request.
 
-[Here](https://github.com/kekeh/angular-mydatepicker/wiki/locale-attribute) is an example on how to use the __locale__ attribute.
+[Here](https://github.com/npeersab/angular-mydatepicker/wiki/locale-attribute) is an example on how to use the __locale__ attribute.
 
-Try locales [here](https://kekeh.github.io/angular-mydatepicker/).
+Try locales [here](https://npeersab.github.io/angular-mydatepicker/).
 
 ### defaultMonth attribute
 
 Visible month/year when calendar is opened:
 * If date is already selected => calendar opens to the month and the year of the selected date
   * In date range mode => calendar opens to the month and the year of the selected begin date
-  * If an __overrideSelection__ property is set to __true__ in the [IMyDefaultMonth](https://github.com/kekeh/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-default-month.interface.ts) the calendar opens to the month and the year specified in the the __defaultMonth__ attribute even the date is selected.
+  * If an __overrideSelection__ property is set to __true__ in the [IMyDefaultMonth](https://github.com/npeersab/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-default-month.interface.ts) the calendar opens to the month and the year specified in the the __defaultMonth__ attribute even the date is selected.
 * If the __defaultMonth__ is set => calendar opens to the month and the year specified in the the __defaultMonth__ attribute
 * If none of above => calendar opens to the month and the year of current date
 
 Value of the __defaultMonth__ attribute can be:
-  * [IMyDefaultMonth](https://github.com/kekeh/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-default-month.interface.ts) object. The value of __defMonth__ property can be a string which contain year number and month number separated by delimiter. The delimiter can be any special character. For example: __08-2019__ or __08/2019__.
+  * [IMyDefaultMonth](https://github.com/npeersab/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-default-month.interface.ts) object. The value of __defMonth__ property can be a string which contain year number and month number separated by delimiter. The delimiter can be any special character. For example: __08-2019__ or __08/2019__.
   * a string which contain year number and month number separated by delimiter. The delimiter can be any special character. For example: __08-2019__ or __08/2019__.
 
-Example of the __defaultMonth__ attribute is [here](https://github.com/kekeh/angular-mydatepicker/wiki/defaultMonth-attribute).
+Example of the __defaultMonth__ attribute is [here](https://github.com/npeersab/angular-mydatepicker/wiki/defaultMonth-attribute).
 
 ## Functions
 
@@ -297,32 +297,32 @@ for example __(click)="dp.openCalendar()"__.
 
 ### openCalendar function
 
-Opens the calendar. Example of the __openCalendar__ function is [here](https://github.com/kekeh/angular-mydatepicker/wiki/call-function-of-the-directive).
+Opens the calendar. Example of the __openCalendar__ function is [here](https://github.com/npeersab/angular-mydatepicker/wiki/call-function-of-the-directive).
 
 
 ### closeCalendar function
 
-Closes the calendar. Example of the __closeCalendar__ function is [here](https://github.com/kekeh/angular-mydatepicker/wiki/call-function-of-the-directive).
+Closes the calendar. Example of the __closeCalendar__ function is [here](https://github.com/npeersab/angular-mydatepicker/wiki/call-function-of-the-directive).
 
 
 ### toggleCalendar function
 
-Closes the calendar if it is open and opens the calendar if it is closed. Returns __true__ if the operation was open the calendar, otherwise returns __false__. Example of the __toggleCalendar__ function is [here](https://github.com/kekeh/angular-mydatepicker/wiki/call-function-of-the-directive).
+Closes the calendar if it is open and opens the calendar if it is closed. Returns __true__ if the operation was open the calendar, otherwise returns __false__. Example of the __toggleCalendar__ function is [here](https://github.com/npeersab/angular-mydatepicker/wiki/call-function-of-the-directive).
 
 
 ### clearDate function
 
-Clears the date or date range from the input box and model. Example of the __clearDate__ function is [here](https://github.com/kekeh/angular-mydatepicker/wiki/call-function-of-the-directive).
+Clears the date or date range from the input box and model. Example of the __clearDate__ function is [here](https://github.com/npeersab/angular-mydatepicker/wiki/call-function-of-the-directive).
 
 
 ### isDateValid function
 
-Returns __true__ if the date or date range in the input box is valid. Otherwise it returns __false__. This function also calls the __inputFieldChanged__ callback. Example of the __isDateValid__ function is [here](https://github.com/kekeh/angular-mydatepicker/wiki/call-function-of-the-directive).
+Returns __true__ if the date or date range in the input box is valid. Otherwise it returns __false__. This function also calls the __inputFieldChanged__ callback. Example of the __isDateValid__ function is [here](https://github.com/npeersab/angular-mydatepicker/wiki/call-function-of-the-directive).
 
 
 ### headerAction function
 
-Header button (previous, month, year or next) action. Calling this function has same behaviour as clicking of the header button. Function has one parameter [HeaderAction](https://github.com/kekeh/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/enums/header-action.enum.ts). Example of the __headerAction__ function is [here](https://github.com/kekeh/angular-mydatepicker/wiki/call-function-of-the-directive).
+Header button (previous, month, year or next) action. Calling this function has same behaviour as clicking of the header button. Function has one parameter [HeaderAction](https://github.com/npeersab/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/enums/header-action.enum.ts). Example of the __headerAction__ function is [here](https://github.com/npeersab/angular-mydatepicker/wiki/call-function-of-the-directive).
 
 
 ### setHostValue function
@@ -336,22 +336,22 @@ Sets host (input box) value.
   * event parameter:
     * __event.isRange__: __true__ if a date range is selected, __false__ if a single date is selected
     * __event.singleDate__: event data if __isRange__ is __false__, if __isRange__ is __true__ this property is __null__
-      * __date__: [IMyDate](https://github.com/kekeh/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-date.interface.ts) object for example: { year: 2019, month: 9, day: 7 }
+      * __date__: [IMyDate](https://github.com/npeersab/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-date.interface.ts) object for example: { year: 2019, month: 9, day: 7 }
       * __jsDate__: Javascript Date object
       * __formatted__: Date as a string in the same format as the __dateFormat__ option is. For example '2016-11-22'
       * __epoc__: Epoc time stamp. For example: 1479765600
     * __event.dateRange__: event data if __isRange__ is __true__, if __isRange__ is __false__ this property is __null__
-      * __beginDate__: [IMyDate](https://github.com/kekeh/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-date.interface.ts) object for example: { year: 2019, month: 11, day: 7 }
+      * __beginDate__: [IMyDate](https://github.com/npeersab/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-date.interface.ts) object for example: { year: 2019, month: 11, day: 7 }
       * __beginJsDate__: Javascript Date object
       * __beginEpoc__: Epoc time stamp for example: 1479765600
-      * __endDate__: [IMyDate](https://github.com/kekeh/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-date.interface.ts) object for example: { year: 2019, month: 11, day: 9 }
+      * __endDate__: [IMyDate](https://github.com/npeersab/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-date.interface.ts) object for example: { year: 2019, month: 11, day: 9 }
       * __endJsDate__: Javascript Date object
       * __endEpoc__: Epoc time stamp. For example: 1479765600
       * __formatted__: Date range as a string. The date is in the same format as the __dateFormat__ option is. For example '2019-11-22 - 2019-11-24'
   
-  * Type of event parameter is [IMyDateModel](https://github.com/kekeh/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-date-model.interface.ts)
+  * Type of event parameter is [IMyDateModel](https://github.com/npeersab/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-date-model.interface.ts)
 
-  * Example of the __dateChanged__ callback is [here](https://github.com/kekeh/angular-mydatepicker/wiki/dateChanged-callback).
+  * Example of the __dateChanged__ callback is [here](https://github.com/npeersab/angular-mydatepicker/wiki/dateChanged-callback).
 
 
 ### inputFieldChanged callback
@@ -360,9 +360,9 @@ Sets host (input box) value.
     * __event.value__: Value of the input field. For example: '2018-11-22'
     * __event.dateFormat__: Date format. For example 'yyyy-mm-dd'
     * __event.valid__: Boolean value indicating is the value of input field valid or not. For example: true
-  * Type of event parameter is [IMyInputFieldChanged](https://github.com/kekeh/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-input-field-changed.interface.ts)
+  * Type of event parameter is [IMyInputFieldChanged](https://github.com/npeersab/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-input-field-changed.interface.ts)
 
-  * Example of the __inputFieldChanged__ callback is [here](https://github.com/kekeh/angular-mydatepicker/wiki/inputFieldChanged-callback).
+  * Example of the __inputFieldChanged__ callback is [here](https://github.com/npeersab/angular-mydatepicker/wiki/inputFieldChanged-callback).
 
 
 ### calendarViewChanged callback
@@ -370,12 +370,12 @@ Sets host (input box) value.
   * event parameter:
     * __event.year__: Year number in calendar. For example: 2018
     * __event.month__: Month number in calendar. For example: 11
-    * __event.first__: First day of selected month and year. Type of [IMyWeekday](https://github.com/kekeh/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-weekday.interface.ts). For example: {number: 1, weekday: "tu"}
-    * __event.last__: Last day of selected month and year. Type of [IMyWeekday](https://github.com/kekeh/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-weekday.interface.ts). For example: {number: 30, weekday: "we"}
-  * event parameter type is [IMyCalendarViewChanged](https://github.com/kekeh/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-calendar-view-changed.interface.ts)
+    * __event.first__: First day of selected month and year. Type of [IMyWeekday](https://github.com/npeersab/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-weekday.interface.ts). For example: {number: 1, weekday: "tu"}
+    * __event.last__: Last day of selected month and year. Type of [IMyWeekday](https://github.com/npeersab/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-weekday.interface.ts). For example: {number: 30, weekday: "we"}
+  * event parameter type is [IMyCalendarViewChanged](https://github.com/npeersab/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-calendar-view-changed.interface.ts)
   * values of the weekday property are same as values of the __firstDayOfWeek__ option
 
-  * Example of the __calendarViewChanged__ callback is [here](https://github.com/kekeh/angular-mydatepicker/wiki/calendarViewChanged-callback).
+  * Example of the __calendarViewChanged__ callback is [here](https://github.com/npeersab/angular-mydatepicker/wiki/calendarViewChanged-callback).
 
 
 ### calendarToggle callback
@@ -387,45 +387,45 @@ Sets host (input box) value.
       * __4__ = calendar closed by outside click (document click)
       * __5__ = calendar closed by ESC key
 
-  * Example of the __calendarToggle__ callback is [here](https://github.com/kekeh/angular-mydatepicker/wiki/calendarToggle-callback).
+  * Example of the __calendarToggle__ callback is [here](https://github.com/npeersab/angular-mydatepicker/wiki/calendarToggle-callback).
 
 
 ### rangeDateSelection callback
   * called in a date range mode when a date is selected
     * event parameter:
       * __event.isBegin__: Is begin date. __true__ if begin date, __false__ if end date
-      * __event.date__: Selected date as an [IMyDate](https://github.com/kekeh/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-date.interface.ts) object
+      * __event.date__: Selected date as an [IMyDate](https://github.com/npeersab/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-date.interface.ts) object
       * __event.dateFormat__: Date format given in options. For example 'yyyy-mm-dd'
       * __event.formatted__: Selected date as a string (format based on __dateFormat__ option). For example '2019-05-10'
       * __event.epoc__: Epoc time stamp. For example: 1557435600
 
-  * Example of the __rangeDateSelection__ callback is [here](https://github.com/kekeh/angular-mydatepicker/wiki/rangeDateSelection-callback).
+  * Example of the __rangeDateSelection__ callback is [here](https://github.com/npeersab/angular-mydatepicker/wiki/rangeDateSelection-callback).
 
 
 ### viewActivated callback
   * called when the calendar view (date, month or year) change
-    * __event__: View number as an enum value [ActiveView](https://github.com/kekeh/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/enums/active-view.enum.ts)
+    * __event__: View number as an enum value [ActiveView](https://github.com/npeersab/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/enums/active-view.enum.ts)
       * __1__ = date view
       * __2__ = month view
       * __3__ = year view
 
-  * Example of the __viewActivated__ callback is [here](https://github.com/kekeh/angular-mydatepicker/wiki/viewActivated-callback).
+  * Example of the __viewActivated__ callback is [here](https://github.com/npeersab/angular-mydatepicker/wiki/viewActivated-callback).
 
 
 ## Override styles of component
 
 It is possible to override styles of the datepicker. Each datepicker can define unique styles in case of multiple datepickers on the same page.
-It is possible override any of [these](https://github.com/kekeh/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/css/angular-mydatepicker.style.css) styles. 
+It is possible override any of [these](https://github.com/npeersab/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/css/angular-mydatepicker.style.css) styles. 
 
 Usage examples of the __stylesData__ option:
-* [single date picker on page](https://github.com/kekeh/angular-mydatepicker/wiki/override-styles-single-datepicker)
-* [multiple datepickers on page](https://github.com/kekeh/angular-mydatepicker/wiki/override-styles-multiple-date-pickers-on-same-page)
-* [color theme (grey)](https://github.com/kekeh/angular-mydatepicker/wiki/color-theme-(grey))
-* [color theme (blue)](https://github.com/kekeh/angular-mydatepicker/wiki/color-theme-(blue))
-* [color theme (green)](https://github.com/kekeh/angular-mydatepicker/wiki/color-theme-(green))
-* [color theme (red)](https://github.com/kekeh/angular-mydatepicker/wiki/color-theme-(red))
-* [color theme (yellow)](https://github.com/kekeh/angular-mydatepicker/wiki/color-theme-(yellow))
-* [color theme (dark)](https://github.com/kekeh/angular-mydatepicker/wiki/color-theme-(dark))
+* [single date picker on page](https://github.com/npeersab/angular-mydatepicker/wiki/override-styles-single-datepicker)
+* [multiple datepickers on page](https://github.com/npeersab/angular-mydatepicker/wiki/override-styles-multiple-date-pickers-on-same-page)
+* [color theme (grey)](https://github.com/npeersab/angular-mydatepicker/wiki/color-theme-(grey))
+* [color theme (blue)](https://github.com/npeersab/angular-mydatepicker/wiki/color-theme-(blue))
+* [color theme (green)](https://github.com/npeersab/angular-mydatepicker/wiki/color-theme-(green))
+* [color theme (red)](https://github.com/npeersab/angular-mydatepicker/wiki/color-theme-(red))
+* [color theme (yellow)](https://github.com/npeersab/angular-mydatepicker/wiki/color-theme-(yellow))
+* [color theme (dark)](https://github.com/npeersab/angular-mydatepicker/wiki/color-theme-(dark))
 
 
 ## Development of this component
@@ -469,7 +469,7 @@ Online demo (Angular 22 version, this fork) is [here](https://npeersab.github.io
 The original demo is [here](http://kekeh.github.io/angular-mydatepicker).
 
 ## License
-* [MIT](https://github.com/kekeh/angular-mydatepicker/blob/master/LICENSE)
+* [MIT](https://github.com/npeersab/angular-mydatepicker/blob/master/LICENSE)
 
 ## Author
 * [kekeh](https://github.com/kekeh) - original author of this library
