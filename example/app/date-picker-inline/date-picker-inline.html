@@ -1,8 +1,8 @@
 <div>
   <div>
-    <label>
+    <label class="demo-option">
+      <input type="checkbox" (change)="onDateRange($event.currentTarget.checked)" [checked]="false">
       <span>Date range:</span>
-      <input style="cursor: pointer" type="checkbox" (change)="onDateRange($event.currentTarget.checked)" [checked]="false">
     </label>
   </div>
 
@@ -12,28 +12,21 @@
         (rangeDateSelection)="onDateRangeSelection($event)" #dp="angular-mydatepicker"/>
   </div>
 
-  <div>
-    <button type="button" class="submitButton" (click)="onSubmit()">Submit</button>
-    <button type="button" class="submitButton" (click)="dp.clearDate()">Clear</button>
-    <button type="button" class="submitButton" (click)="onDisableUntilYesterday()">Disable until yesterday</button>
+  <div class="demo-actions">
+    <button type="button" class="btn btn-sm btn-outline-secondary" (click)="onSubmit()">Submit</button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" (click)="dp.clearDate()">Clear</button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" (click)="onDisableUntilYesterday()">Disable until yesterday</button>
+    <button *ngIf="myDatePickerOptions.dateRange" type="button" class="btn btn-sm btn-outline-secondary" (click)="onTodayPlus3()">Range today + 3</button>
+    <button *ngIf="myDatePickerOptions.dateRange" type="button" class="btn btn-sm btn-outline-secondary" (click)="onYesterdayPlus3()">Range yesterday + 3</button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" (click)="onInitToPastMonth()">Init to past month</button>
   </div>
 
-  <div>
-    <button *ngIf="myDatePickerOptions.dateRange" type="button" class="submitButton" (click)="onTodayPlus3()">Range today + 3</button>
-    <button *ngIf="myDatePickerOptions.dateRange" type="button" class="submitButton" (click)="onYesterdayPlus3()">Range yesterday + 3</button>
-  </div>
-
-  <div>
-    <button type="button" class="submitButton" (click)="onInitToPastMonth()">Init to past month</button>
-  </div>
-
-  <div>
+  <div class="demo-actions">
     <!-- header action method calls -->
-    <button type="button" class="headerActionButton" (click)="dp.headerAction(1)">Prev</button>
-    <button type="button" class="headerActionButton" (click)="dp.headerAction(2)">Next</button>
-    <button type="button" class="headerActionButton" (click)="dp.headerAction(3)">Month</button>
-    <button type="button" class="headerActionButton" (click)="dp.headerAction(4)">Year</button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" (click)="dp.headerAction(1)">Prev</button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" (click)="dp.headerAction(2)">Next</button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" (click)="dp.headerAction(3)">Month</button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" (click)="dp.headerAction(4)">Year</button>
   </div>
 
 </div>
-

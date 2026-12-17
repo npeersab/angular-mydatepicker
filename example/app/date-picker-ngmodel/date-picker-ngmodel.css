@@ -1,36 +1,25 @@
-.settingstable,
-.pickertable {
-  width: 100%;
-  border: none;
+.demo-actions {
+  margin: 16px 0;
 }
 
-.settingstable tr td {
-  width: 50%;
-  border: none;
+.demo-picker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px;
 }
 
-.pickertable tr td {
-  vertical-align: top;
+.demo-input-group {
+  flex: 0 0 266px;
+  max-width: 100%;
 }
 
-.pickertable tr td:first-child {
-  width: 290px;
-}
-
-.pickertable tr td:last-child {
-  width: calc(100% - 260px);
-  padding-left: 20px;
-}
-
-.border {
-  padding: 4px;
+.demo-status {
+  flex: 1;
+  min-width: 180px;
+  padding: 4px 8px;
+  border: 1px solid transparent;
   border-radius: 4px;
-  float: right;
-  width: 100%;
-}
-
-.buttondiv {
-  margin: 15px 0;
 }
 
 .okDate {
@@ -43,8 +32,4 @@
   color: #a94444;
   background-color: #f1dede;
   border: 1px solid #ebccd2;
-}
-
-.inputGroup {
-  width: 266px;
 }
