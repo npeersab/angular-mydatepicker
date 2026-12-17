@@ -11,37 +11,57 @@ Screenshots using [predefined styles](https://github.com/npeersab/angular-mydate
 
 [![CI](https://github.com/npeersab/angular-mydatepicker/actions/workflows/ci.yml/badge.svg)](https://github.com/npeersab/angular-mydatepicker/actions/workflows/ci.yml)
 [![codecov](https://codecov.io/gh/npeersab/angular-mydatepicker/branch/master/graph/badge.svg)](https://codecov.io/gh/npeersab/angular-mydatepicker)
-[![npm](https://img.shields.io/npm/v/%40npeersab%2Fangular-mydatepicker.svg?maxAge=2592000?style=flat-square)](https://www.npmjs.com/package/@npeersab/angular-mydatepicker)
+[![npm](https://img.shields.io/npm/v/%40npeersab%2Fangular-mydatepicker.svg?maxAge=2592000&style=flat-square)](https://www.npmjs.com/package/@npeersab/angular-mydatepicker)
 [![npm](https://img.shields.io/npm/dt/%40npeersab%2Fangular-mydatepicker.svg)](https://www.npmjs.com/package/@npeersab/angular-mydatepicker)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/npeersab/angular-mydatepicker/blob/master/LICENSE)
 
 > **Fork notice:** This project is a fork of [kekeh/angular-mydatepicker](https://github.com/kekeh/angular-mydatepicker). All credit for the original datepicker library belongs to its author, [kekeh](https://github.com/kekeh). This fork maintains the Angular 22 compatible release line, published as [@npeersab/angular-mydatepicker](https://www.npmjs.com/package/@npeersab/angular-mydatepicker).
 
+## Contents
+
+* [Browser support](#browser-support-tested)
+* [Angular compatibility](#angular-compatibility)
+* [Description](#description)
+* [Code examples](#code-examples)
+* [Installation](#installation)
+* [Quick start](#quick-start)
+* [Usage](#usage)
+* [Attributes](#attributes)
+* [Functions](#functions)
+* [Callbacks](#callbacks)
+* [Override styles of component](#override-styles-of-component)
+* [Development of this component](#development-of-this-component)
+* [Demo](#demo)
+* [License](#license)
+* [Author](#author)
+
 ## Browser support (tested)
 
-| Chrome | Firefox | Edge | IE11 | Safari | iOS Safari |
-| :------------- | :------------- | :----| :---------- | :----| :---------- |
-| :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
+| Chrome | Firefox | Edge | Safari | iOS Safari |
+| :------------- | :------------- | :----| :----| :---------- |
+| :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
+
+IE11 is not supported by the current release line. It was supported only on legacy versions (library 0.16.x and earlier, i.e. the Angular 12 and earlier line - Angular dropped IE11 support in v13).
 
 ## Angular compatibility
 
 | Package version | Angular | Notes |
 | :------------- | :------ | :---- |
-| 0.26.x (`@npeersab/angular-mydatepicker`) | 22.x | Ivy; declares `peerDependencies` on `@angular/core`, `@angular/common`, `@angular/forms` (`^22.0.0`) |
-| 0.25.x (`@npeersab/angular-mydatepicker`) | 21.x | Ivy; declares `peerDependencies` on `@angular/core`, `@angular/common`, `@angular/forms` (`^21.0.0`) |
-| 0.24.x (`@npeersab/angular-mydatepicker`) | 20.x | Ivy; declares `peerDependencies` on `@angular/core`, `@angular/common`, `@angular/forms` (`^20.0.0`) |
-| 0.23.x (`@npeersab/angular-mydatepicker`) | 19.x | Ivy; declares `peerDependencies` on `@angular/core`, `@angular/common`, `@angular/forms` (`^19.0.0`) |
-| 0.22.x (`@npeersab/angular-mydatepicker`) | 18.x | Ivy; declares `peerDependencies` on `@angular/core`, `@angular/common`, `@angular/forms` (`^18.0.0`) |
-| 0.21.x (`@npeersab/angular-mydatepicker`) | 17.x | Ivy; declares `peerDependencies` on `@angular/core`, `@angular/common`, `@angular/forms` (`^17.0.0`) |
-| 0.20.x (`@npeersab/angular-mydatepicker`) | 16.x | Ivy; declares `peerDependencies` on `@angular/core`, `@angular/common`, `@angular/forms` (`^16.0.0`) |
-| 0.19.x (`@npeersab/angular-mydatepicker`) | 15.x | Ivy; declares `peerDependencies` on `@angular/core`, `@angular/common`, `@angular/forms` (`^15.0.0`) |
-| 0.18.x (`@npeersab/angular-mydatepicker`) | 14.x | Ivy; declares `peerDependencies` on `@angular/core`, `@angular/common`, `@angular/forms` (`^14.0.0`) |
-| 0.17.x (`@npeersab/angular-mydatepicker`) | 13.x | Ivy; declares `peerDependencies` on `@angular/core`, `@angular/common`, `@angular/forms` (`^13.0.0`) |
-| 0.16.x (`@npeersab/angular-mydatepicker`) | 12.x | Ivy; declares `peerDependencies` on `@angular/core`, `@angular/common`, `@angular/forms` (`^12.0.0`) |
-| 0.15.x (`@npeersab/angular-mydatepicker`) | 11.x | Ivy; declares `peerDependencies` on `@angular/core`, `@angular/common`, `@angular/forms` (`^11.0.0`) |
-| 0.14.x (`@npeersab/angular-mydatepicker`) | 10.x | Ivy; declares `peerDependencies` on `@angular/core`, `@angular/common`, `@angular/forms` (`^10.0.0`) |
-| 0.13.x (`@npeersab/angular-mydatepicker`) | 9.x | Ivy; declares `peerDependencies` on `@angular/core`, `@angular/common`, `@angular/forms` (`^9.0.0`) |
-| 0.12.x (`@npeersab/angular-mydatepicker`) | 8.x | declares `peerDependencies` on `@angular/core`, `@angular/common`, `@angular/forms` (`^8.0.0`) |
+| 0.26.x (`@npeersab/angular-mydatepicker`) | 22.x | Ivy; peerDeps `@angular/{core,common,forms}` `^22.0.0` |
+| 0.25.x (`@npeersab/angular-mydatepicker`) | 21.x | Ivy; peerDeps `@angular/{core,common,forms}` `^21.0.0` |
+| 0.24.x (`@npeersab/angular-mydatepicker`) | 20.x | Ivy; peerDeps `@angular/{core,common,forms}` `^20.0.0` |
+| 0.23.x (`@npeersab/angular-mydatepicker`) | 19.x | Ivy; peerDeps `@angular/{core,common,forms}` `^19.0.0` |
+| 0.22.x (`@npeersab/angular-mydatepicker`) | 18.x | Ivy; peerDeps `@angular/{core,common,forms}` `^18.0.0` |
+| 0.21.x (`@npeersab/angular-mydatepicker`) | 17.x | Ivy; peerDeps `@angular/{core,common,forms}` `^17.0.0` |
+| 0.20.x (`@npeersab/angular-mydatepicker`) | 16.x | Ivy; peerDeps `@angular/{core,common,forms}` `^16.0.0` |
+| 0.19.x (`@npeersab/angular-mydatepicker`) | 15.x | Ivy; peerDeps `@angular/{core,common,forms}` `^15.0.0` |
+| 0.18.x (`@npeersab/angular-mydatepicker`) | 14.x | Ivy; peerDeps `@angular/{core,common,forms}` `^14.0.0` |
+| 0.17.x (`@npeersab/angular-mydatepicker`) | 13.x | Ivy; peerDeps `@angular/{core,common,forms}` `^13.0.0` |
+| 0.16.x (`@npeersab/angular-mydatepicker`) | 12.x | Ivy; peerDeps `@angular/{core,common,forms}` `^12.0.0` |
+| 0.15.x (`@npeersab/angular-mydatepicker`) | 11.x | Ivy; peerDeps `@angular/{core,common,forms}` `^11.0.0` |
+| 0.14.x (`@npeersab/angular-mydatepicker`) | 10.x | Ivy; peerDeps `@angular/{core,common,forms}` `^10.0.0` |
+| 0.13.x (`@npeersab/angular-mydatepicker`) | 9.x | Ivy; peerDeps `@angular/{core,common,forms}` `^9.0.0` |
+| 0.12.x (`@npeersab/angular-mydatepicker`) | 8.x | peerDeps `@angular/{core,common,forms}` `^8.0.0` |
 | 0.0.1 - 0.11.5 (`angular-mydatepicker`) | 7.x | built and tested with Angular 7.2 |
 
 ## Description
@@ -91,7 +111,7 @@ Code examples are [here](https://github.com/npeersab/angular-mydatepicker/wiki).
 
 To install this component to an external project, follow the procedure:
 
-> Version 0.26.x requires Angular 22 or later - see [Angular compatibility](#angular-compatibility).
+> Version 0.26.x requires Angular 22 or later and Node.js 22.22+, 24.15+ or 26+ - see [Angular compatibility](#angular-compatibility).
 
 1. __npm install @npeersab/angular-mydatepicker --save__
 
@@ -117,7 +137,62 @@ To install this component to an external project, follow the procedure:
     })
     export class AppModule { }
     ```
-    
+
+### Standalone components
+
+The module can also be imported into standalone components (Angular 14+):
+
+```ts
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { AngularMyDatePickerModule } from '@npeersab/angular-mydatepicker';
+
+@Component({
+  selector: 'app-root',
+  imports: [AngularMyDatePickerModule, FormsModule],
+  templateUrl: './app.component.html'
+})
+export class AppComponent { }
+```
+
+### Migrating from angular-mydatepicker
+
+If you have used the original [angular-mydatepicker](https://www.npmjs.com/package/angular-mydatepicker) package:
+
+1. __npm uninstall angular-mydatepicker__
+2. __npm install @npeersab/angular-mydatepicker --save__
+3. Change the import path from __'angular-mydatepicker'__ to __'@npeersab/angular-mydatepicker'__. The module name (__AngularMyDatePickerModule__), the directive selector (__angular-mydatepicker__) and the exportAs name (__angular-mydatepicker__) are unchanged.
+
+## Quick start
+
+Minimal ngModel setup (your component - NgModule or standalone - must import __AngularMyDatePickerModule__ and __FormsModule__, see [Installation](#installation)):
+
+```ts
+import { Component } from '@angular/core';
+import { IAngularMyDpOptions, IMyDateModel } from '@npeersab/angular-mydatepicker';
+
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.component.html'
+})
+export class AppComponent {
+  // the selected date model - filled by the datepicker
+  model: IMyDateModel = null;
+
+  myDatePickerOptions: IAngularMyDpOptions = {
+    dateFormat: 'dd.mm.yyyy'
+  };
+}
+```
+
+```html
+<input angular-mydatepicker name="mydate"
+       [(ngModel)]="model"
+       [options]="myDatePickerOptions" />
+```
+
+All [options](#options-attribute) are optional - the snippet above works with the defaults. See [Usage](#usage) and the [code examples in the wiki](https://github.com/npeersab/angular-mydatepicker/wiki) for more.
+
 ## Usage
 
 Use one of the following two options.
@@ -287,7 +362,7 @@ Example of the __defaultMonth__ attribute is [here](https://github.com/npeersab/
 
 ## Functions
 
-You can can call functions of the directive. Define a local variable to the input field as follows:
+You can call functions of the directive. Define a local variable to the input field as follows:
 ```html
 <input angular-mydatepicker name="mydate" [(ngModel)]="model" 
     [options]="myOptions" #dp="angular-mydatepicker"/>
@@ -459,10 +534,10 @@ In order the following commands work you need a __git client__ and __npm__.
   1. __npm run build-lib__
   2. __cd dist/angular-mydatepicker__
   3. __npm pack__
-    * local installation package is created to the __dist/angular-mydatepicker__ folder. For example: __angular-mydatepicker-0.0.1.tgz__
+    * local installation package is created to the __dist/angular-mydatepicker__ folder. For example: __npeersab-angular-mydatepicker-0.26.0.tgz__
 
 * Install local __npm__ package to your project:
-  1. __npm install path_to_folder/angular-mydatepicker-0.0.1.tgz__
+  1. __npm install path_to_folder/npeersab-angular-mydatepicker-0.26.0.tgz__
 
 ## Demo
 Online demo (Angular 22 version, this fork) is [here](https://npeersab.github.io/angular-mydatepicker/).
