@@ -176,6 +176,9 @@ a:hover {
   border-radius: 4px;
   cursor: pointer;
   font-weight: 400;
+  /* a select's min-content width equals its longest option; without this the
+     grid item refuses to shrink and the select overflows into the next cell */
+  min-width: 0;
 }
 
 .demo-option:hover {
@@ -191,6 +194,11 @@ a:hover {
 
 .demo-option-select {
   justify-content: space-between;
+}
+
+.demo-option-select .demo-select {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .demo-select {
