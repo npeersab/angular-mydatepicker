@@ -1,5 +1,6 @@
 import {Directive, Input, ComponentRef, ElementRef, ViewContainerRef, Renderer2, ChangeDetectorRef, 
-  forwardRef, EventEmitter, Output, SimpleChanges, OnChanges, HostListener, OnDestroy} from "@angular/core";
+  forwardRef, EventEmitter, Output, SimpleChanges, OnChanges, HostListener, OnDestroy, Inject, PLATFORM_ID} from "@angular/core";
+import {DOCUMENT, isPlatformBrowser} from "@angular/common";
 import {AbstractControl, ControlValueAccessor, NG_VALIDATORS, NG_VALUE_ACCESSOR, Validator} from "@angular/forms";
 import {CalendarComponent} from "./components/calendar/calendar.component";
 import {IMyDate} from "./interfaces/my-date.interface";
@@ -71,7 +72,9 @@ export class AngularMyDatePickerDirective implements OnChanges, OnDestroy, Contr
               private renderer: Renderer2,
               private cdr: ChangeDetectorRef,
               private elem: ElementRef,
-              private config: DefaultConfigService) {
+              private config: DefaultConfigService,
+              @Inject(DOCUMENT) private doc: Document,
+              @Inject(PLATFORM_ID) private platformId: object) {
     this.opts = this.config.getDefaultConfig();
     this.parseOptions(this.opts);
   }
@@ -389,7 +392,7 @@ export class AngularMyDatePickerDirective implements OnChanges, OnDestroy, Contr
       this.emitCalendarToggle(CalToggle.Open);
 
       if (!this.opts.inline) {
-        document.addEventListener(CLICK, this.onClickWrapper);
+        this.doc.addEventListener(CLICK, this.onClickWrapper);
       }
     }
     setTimeout(() => {
@@ -530,7 +533,7 @@ export class AngularMyDatePickerDirective implements OnChanges, OnDestroy, Contr
         this.emitCalendarToggle(reason);
       }
 
-      document.removeEventListener(CLICK, this.onClickWrapper);
+      this.doc.removeEventListener(CLICK, this.onClickWrapper);
     }
   }
 
@@ -592,8 +595,10 @@ export class AngularMyDatePickerDirective implements OnChanges, OnDestroy, Contr
   }
 
   private appendSelector(elem: any): void {
-    if (this.opts.appendSelectorToBody) {
-      document.querySelector(BODY).appendChild(elem);
+    // Browser-only: appending to the body is a client-render concern - on the server the
+    // calendar renders in place (a body append could never hydrate into the client DOM).
+    if (this.opts.appendSelectorToBody && isPlatformBrowser(this.platformId)) {
+      this.doc.querySelector(BODY).appendChild(elem);
     }
   }
 
@@ -603,8 +608,8 @@ export class AngularMyDatePickerDirective implements OnChanges, OnDestroy, Contr
 
     const {appendSelectorToBody, openSelectorTopOfInput, selectorHeight, selectorWidth, showSelectorArrow, alignSelectorRight} = this.opts;
 
-    if (appendSelectorToBody) {
-      const b: any = document.body.getBoundingClientRect();
+    if (appendSelectorToBody && isPlatformBrowser(this.platformId)) {
+      const b: any = this.doc.body.getBoundingClientRect();
       const e: any = elem.getBoundingClientRect();
       top = e.top - b.top;
       left = e.left - b.left;
