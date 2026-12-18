@@ -39,6 +39,7 @@ export {IMyOptions, IAngularMyDpOptions} from "./lib/interfaces/my-options.inter
 export {IMyRangeDateSelection} from "./lib/interfaces/my-range-date-selection.interface";
 export {IMySelectorPosition} from "./lib/interfaces/my-selector-pos.interface";
 export {IMySingleDateModel} from "./lib/interfaces/my-single-date-model.interface";
+export {IMyViewportCorrection} from "./lib/interfaces/my-viewport-correction.interface";
 export {IMyWeek} from "./lib/interfaces/my-week.interface";
 export {IMyWeekday} from "./lib/interfaces/my-weekday.interface";
 export {IMyStyles} from "./lib/interfaces/my-styles.interface";

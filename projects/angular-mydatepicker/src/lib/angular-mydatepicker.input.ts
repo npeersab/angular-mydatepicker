@@ -11,6 +11,7 @@ import {IMyRangeDateSelection} from "./interfaces/my-range-date-selection.interf
 import {IMyCalendarViewChanged} from "./interfaces/my-calendar-view-changed.interface";
 import {IMyInputFieldChanged} from "./interfaces/my-input-field-changed.interface";
 import {IMySelectorPosition} from "./interfaces/my-selector-pos.interface";
+import {IMyViewportCorrection} from "./interfaces/my-viewport-correction.interface";
 import {IMyValidateOptions} from "./interfaces/my-validate-options.interface";
 import {IMyDefaultMonth} from "./interfaces/my-default-month.interface";
 import {LocaleService} from "./services/angular-mydatepicker.locale.service";
@@ -22,8 +23,8 @@ import {KeyCode} from "./enums/key-code.enum";
 import {CalAnimation} from "./enums/cal-animation.enum";
 import {HeaderAction} from "./enums/header-action.enum";
 import {ActiveView} from "./enums/active-view.enum";
-import {KEYUP, BLUR, EMPTY_STR, DISABLED, CLICK, BODY, VALUE, PREVENT_CLOSE_TIMEOUT, OPTIONS, DEFAULT_MONTH, 
-  LOCALE, OBJECT, PX, INNER_HTML, ANIMATION_END, ANIMATION_TIMEOUT} from "./constants/constants";
+import {KEYUP, BLUR, SCROLL, RESIZE, EMPTY_STR, DISABLED, CLICK, BODY, VALUE, PREVENT_CLOSE_TIMEOUT, OPTIONS, DEFAULT_MONTH, 
+  LOCALE, OBJECT, PX, INNER_HTML, ANIMATION_END, ANIMATION_TIMEOUT, VIEWPORT_MARGIN, SELECTOR_GAP, SELECTOR_ARROW_GAP} from "./constants/constants";
 
 const NGX_DP_VALUE_ACCESSOR = {
   provide: NG_VALUE_ACCESSOR,
@@ -60,6 +61,7 @@ export class AngularMyDatePickerDirective implements OnChanges, OnDestroy, Contr
   private preventClose: boolean = false;
   private disabled = false;
   private selectedValue: any = null;
+  private repositionRafId: number = null;
 
   private opts: IMyOptions;
 
@@ -210,6 +212,7 @@ export class AngularMyDatePickerDirective implements OnChanges, OnDestroy, Contr
   }
 
   public ngOnDestroy(): void {
+    this.removeRepositionListeners();
     this.closeCalendar();
   }
 
@@ -393,6 +396,12 @@ export class AngularMyDatePickerDirective implements OnChanges, OnDestroy, Contr
 
       if (!this.opts.inline) {
         this.doc.addEventListener(CLICK, this.onClickWrapper);
+        // Two-pass positioning: render once so the base position is applied, then correct it
+        // against the viewport (flip/clamp) - all synchronous, so the browser paints a single
+        // corrected frame. Scroll/resize listeners keep the correction current while open.
+        this.cRef.changeDetectorRef.detectChanges();
+        this.applyViewportCorrection();
+        this.addRepositionListeners();
       }
     }
     setTimeout(() => {
@@ -534,6 +543,7 @@ export class AngularMyDatePickerDirective implements OnChanges, OnDestroy, Contr
       }
 
       this.doc.removeEventListener(CLICK, this.onClickWrapper);
+      this.removeRepositionListeners();
     }
   }
 
@@ -619,7 +629,7 @@ export class AngularMyDatePickerDirective implements OnChanges, OnDestroy, Contr
       top = top - this.getSelectorDimension(selectorHeight) - 2;
     }
     else {
-      top = top + elem.offsetHeight + (showSelectorArrow ? 12 : 2);
+      top = top + elem.offsetHeight + (showSelectorArrow ? SELECTOR_ARROW_GAP : SELECTOR_GAP);
     }
 
     if (alignSelectorRight) {
@@ -630,5 +640,128 @@ export class AngularMyDatePickerDirective implements OnChanges, OnDestroy, Contr
 
   private getSelectorDimension(value: string): number {
     return Number(value.replace(PX, EMPTY_STR));
+  }
+
+  private onRepositionWrapper = () => this.scheduleReposition();
+
+  private scheduleReposition(): void {
+    if (this.repositionRafId === null) {
+      const win: Window = this.doc.defaultView;
+      if (win) {
+        this.repositionRafId = win.requestAnimationFrame(() => {
+          this.repositionRafId = null;
+          this.applyViewportCorrection();
+        });
+      }
+    }
+  }
+
+  private addRepositionListeners(): void {
+    const win: Window = this.doc.defaultView;
+    if (win) {
+      // Capture phase: scroll events do not bubble, but a capture listener on the window also
+      // catches scrolls of nested scroll containers - the case where the popup's containing
+      // block differs from the input's and the two would otherwise drift apart.
+      win.addEventListener(SCROLL, this.onRepositionWrapper, true);
+      win.addEventListener(RESIZE, this.onRepositionWrapper);
+    }
+  }
+
+  private removeRepositionListeners(): void {
+    const win: Window = this.doc.defaultView;
+    if (win) {
+      win.removeEventListener(SCROLL, this.onRepositionWrapper, true);
+      win.removeEventListener(RESIZE, this.onRepositionWrapper);
+      if (this.repositionRafId !== null) {
+        win.cancelAnimationFrame(this.repositionRafId);
+        this.repositionRafId = null;
+      }
+    }
+  }
+
+  private applyViewportCorrection(): void {
+    if (this.cRef === null || this.opts.inline || !isPlatformBrowser(this.platformId)) {
+      return;
+    }
+
+    const win: Window = this.doc.defaultView;
+    if (!win) {
+      return;
+    }
+
+    const selectorEl: HTMLElement = this.cRef.instance.selectorEl.nativeElement;
+    const inputRect: DOMRect = this.elem.nativeElement.getBoundingClientRect();
+    const selectorRect: DOMRect = selectorEl.getBoundingClientRect();
+    const correction: IMyViewportCorrection = this.computeViewportCorrection(inputRect, selectorRect, win.innerWidth, win.innerHeight);
+
+    if (correction.topDelta === 0 && correction.leftDelta === 0 && correction.flipped === this.cRef.instance.selectorFlipped) {
+      return;
+    }
+
+    const selectorPos: IMySelectorPosition = this.cRef.instance.selectorPos;
+    const top: number = this.getSelectorDimension(selectorPos.top) + correction.topDelta;
+    const left: number = this.getSelectorDimension(selectorPos.left) + correction.leftDelta;
+    this.cRef.instance.selectorPos = {top: top + PX, left: left + PX};
+    this.renderer.setStyle(selectorEl, "top", top + PX);
+    this.renderer.setStyle(selectorEl, "left", left + PX);
+
+    this.cRef.instance.selectorFlipped = correction.flipped;
+    this.cRef.changeDetectorRef.detectChanges();
+  }
+
+  public computeViewportCorrection(inputRect: DOMRect, selectorRect: DOMRect, viewportWidth: number, viewportHeight: number): IMyViewportCorrection {
+    const {showSelectorArrow, openSelectorTopOfInput, selectorHeight, selectorWidth} = this.opts;
+
+    const gap: number = showSelectorArrow ? SELECTOR_ARROW_GAP : SELECTOR_GAP;
+    const margin: number = VIEWPORT_MARGIN;
+    const selectorHeightPx: number = selectorRect.height || this.getSelectorDimension(selectorHeight);
+    const selectorWidthPx: number = selectorRect.width || this.getSelectorDimension(selectorWidth);
+
+    const spaceBelow: number = viewportHeight - inputRect.bottom - gap;
+    const spaceAbove: number = inputRect.top - gap;
+
+    const isAbove: boolean = selectorRect.bottom <= inputRect.top;
+    const overflowsBottom: boolean = selectorRect.bottom > viewportHeight;
+    const overflowsTop: boolean = selectorRect.top < 0;
+
+    // The side is sticky: a selector that fits (or was explicitly placed above via
+    // openSelectorTopOfInput) never flips back down - it is only clamped into the viewport.
+    let flipped: boolean = isAbove;
+    let desiredTop: number = selectorRect.top;
+    let corrected: boolean = false;
+
+    if (!isAbove && overflowsBottom) {
+      corrected = true;
+      if (!openSelectorTopOfInput && spaceAbove > spaceBelow) {
+        flipped = true;
+        desiredTop = inputRect.top - gap - selectorHeightPx;
+      }
+      else {
+        desiredTop = viewportHeight - selectorHeightPx - margin;
+      }
+    }
+    else if (isAbove && overflowsTop) {
+      corrected = true;
+      desiredTop = margin;
+    }
+
+    if (corrected) {
+      const maxTop: number = Math.max(viewportHeight - selectorHeightPx - margin, margin);
+      desiredTop = Math.min(Math.max(desiredTop, margin), maxTop);
+    }
+
+    // Horizontal: clamp only on actual overflow, so the left-aligned default (selector at the
+    // containing-block origin) is never nudged by the margin.
+    let desiredLeft: number = selectorRect.left;
+    if (selectorRect.left < 0 || selectorRect.right > viewportWidth) {
+      const maxLeft: number = Math.max(viewportWidth - selectorWidthPx - margin, margin);
+      desiredLeft = Math.min(Math.max(selectorRect.left, margin), maxLeft);
+    }
+
+    return {
+      topDelta: desiredTop - selectorRect.top,
+      leftDelta: desiredLeft - selectorRect.left,
+      flipped
+    };
   }
 }

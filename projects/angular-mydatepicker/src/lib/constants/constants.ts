@@ -43,6 +43,13 @@ const SPACE_STR = " ";
 const CLICK = "click";
 const KEYUP = "keyup";
 const BLUR = "blur";
+const SCROLL = "scroll";
+const RESIZE = "resize";
+
+// Phase 1a - viewport-aware positioning
+const VIEWPORT_MARGIN = 8;
+const SELECTOR_GAP = 2;
+const SELECTOR_ARROW_GAP = 12;
 const DISABLED = "disabled";
 const BODY = "body";
 const VALUE = "value";
@@ -147,5 +154,10 @@ export {
   OUT,
   TABINDEX,
   TD_SELECTOR,
-  PREVENT_CLOSE_TIMEOUT
+  PREVENT_CLOSE_TIMEOUT,
+  SCROLL,
+  RESIZE,
+  VIEWPORT_MARGIN,
+  SELECTOR_GAP,
+  SELECTOR_ARROW_GAP
 };
