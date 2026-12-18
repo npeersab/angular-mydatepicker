@@ -43,6 +43,9 @@ jobs:
           # kept for house parity with the test-lib step above
           NODE_OPTIONS: --openssl-legacy-provider
 
+      - name: Build library (ng-packagr artifact)
+        run: npm run build-lib
+
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v7
         with:
