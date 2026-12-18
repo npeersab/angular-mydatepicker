@@ -29,6 +29,7 @@ Screenshots using [predefined styles](https://github.com/npeersab/angular-mydate
 * [Attributes](#attributes)
 * [Functions](#functions)
 * [Callbacks](#callbacks)
+* [Timezones and epoch semantics](#timezones-and-epoch-semantics)
 * [Override styles of component](#override-styles-of-component)
 * [Development of this component](#development-of-this-component)
 * [Demo](#demo)
@@ -426,6 +427,8 @@ Sets host (input box) value.
   
   * Type of event parameter is [IMyDateModel](https://github.com/npeersab/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-date-model.interface.ts)
 
+  * The __jsDate__ and __epoc__ values are derived from the runtime's local-timezone midnight - see [Timezones and epoch semantics](#timezones-and-epoch-semantics).
+
   * Example of the __dateChanged__ callback is [here](https://github.com/npeersab/angular-mydatepicker/wiki/dateChanged-callback).
 
 
@@ -485,6 +488,22 @@ Sets host (input box) value.
       * __3__ = year view
 
   * Example of the __viewActivated__ callback is [here](https://github.com/npeersab/angular-mydatepicker/wiki/viewActivated-callback).
+
+
+## Timezones and epoch semantics
+
+All dates in this library are **calendar dates**: an [IMyDate](https://github.com/npeersab/angular-mydatepicker/blob/master/projects/angular-mydatepicker/src/lib/interfaces/my-date.interface.ts) is just `{year, month, day}` - no time and no timezone. The library builds every date in the runtime's **local calendar**: internally a date is a local-midnight Javascript `Date` (`new Date(year, month - 1, day, 0, 0, 0, 0)`), and all date comparisons (e.g. `isDateEarlier`, disabled-date checks, week numbers) use that local-midnight basis, so ordering is consistent within one runtime.
+
+The model objects expose two derived convenience values, and both follow that local-midnight basis:
+
+* __jsDate__ - a Javascript `Date` at local midnight of the calendar date.
+* __epoc__ - the epoch timestamp (`Math.round(getTime() / 1000)`) of that local midnight.
+
+Consequences:
+
+* The same calendar date produces **different `jsDate`/`epoc` values in different timezones** (e.g. `{year: 2026, month: 12, day: 18}` is midnight+02:00 in a UTC+2 runtime and midnight UTC in a UTC runtime). Do not compare or persist `epoc`/`jsDate` values across servers or timezones - compare the `IMyDate` fields instead.
+* `epoc` is not a UTC instant of the day; it is the local-midnight instant expressed in seconds. If you need a UTC-based timestamp, construct it explicitly (e.g. `Date.UTC(year, month - 1, day) / 1000`).
+* `formatted` (the string form) is timezone-independent - it is pure calendar-date formatting.
 
 
 ## Override styles of component

@@ -551,6 +551,7 @@ export class UtilService {
     return {year: 0, month: 0, day: 0};
   }
 
+  /** Milliseconds since epoch of the LOCAL-midnight Date of the calendar date - the local-calendar basis of all date math. */
   getTimeInMilliseconds(date: IMyDate): number {
     return this.myDateToJsDate(date).getTime();
   }
@@ -568,6 +569,7 @@ export class UtilService {
     return this.weekDays.indexOf(wd);
   }
 
+  /** Epoch seconds of LOCAL midnight of the calendar date - the same IMyDate yields different values in different timezones. */
   getEpocTime(date: IMyDate): number {
     return Math.round(this.getTimeInMilliseconds(date) / 1000.0);
   }
@@ -576,6 +578,7 @@ export class UtilService {
     return {year: date.getFullYear(), month: date.getMonth() + 1, day: date.getDate()};
   }
 
+  /** Local-midnight Javascript Date of the calendar date - the local-calendar basis of all date math. */
   myDateToJsDate(date: IMyDate): Date {
     const {year, month, day} = date;
     return new Date(year, month - 1, day, 0, 0, 0, 0);
