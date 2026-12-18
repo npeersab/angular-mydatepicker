@@ -23,6 +23,9 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Lint (ratchet - new problems only)
+        run: npm run lint-ratchet
+
       - name: Set Chrome binary for Karma
         run: echo "CHROME_BIN=$(which google-chrome)" >> "$GITHUB_ENV"
 
@@ -31,6 +34,13 @@ jobs:
         env:
           # webpack still defaults to the md4 hash function, which OpenSSL 3
           # (Node 17+) removed natively - same workaround as the webpack 4 era
+          NODE_OPTIONS: --openssl-legacy-provider
+
+      - name: Build demo app
+        run: npm run build
+        env:
+          # inert on the v22 toolchain (webpack 5 hashes via embedded wasm);
+          # kept for house parity with the test-lib step above
           NODE_OPTIONS: --openssl-legacy-provider
 
       - name: Upload coverage to Codecov
