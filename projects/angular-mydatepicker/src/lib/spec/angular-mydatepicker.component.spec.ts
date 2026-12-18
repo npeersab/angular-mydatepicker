@@ -25,7 +25,7 @@ function getElements(id: string): any {
 }
 
 function getTodayDate(): string {
-  let today = new Date();
+  const today = new Date();
   return today.getDate() + "." + (today.getMonth() + 1) + "." + today.getFullYear();
 }
 
@@ -105,7 +105,7 @@ describe('AngularMyDatePickerComponent', () => {
   });
 
   it('init date model',() => {
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       dateRange: false,
       dateFormat: 'd.m.yyyy'
     };
@@ -150,8 +150,8 @@ describe('AngularMyDatePickerComponent', () => {
 
 
     fixture.detectChanges();
-    let begin = new Date(2019, 9, 12);
-    let end = new Date(2019, 9, 14);
+    const begin = new Date(2019, 9, 12);
+    const end = new Date(2019, 9, 14);
     comp.initDateModel({isRange: true, dateRange: {beginJsDate: begin, endJsDate: end}});
 
     fixture.detectChanges();
@@ -180,7 +180,7 @@ describe('AngularMyDatePickerComponent', () => {
   });
 
   it('validate date selection on calendar',() => {
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       dateRange: false,
       dateFormat: 'dd.mm.yyyy',
       showMonthNumber: false
@@ -192,27 +192,27 @@ describe('AngularMyDatePickerComponent', () => {
     comp.initDateModel({isRange: false, singleDate: {date: {year: 2020, month: 8, day: 24}}});
 
     fixture.detectChanges();
-    let selection = getElement('.myDateInput');
+    const selection = getElement('.myDateInput');
     expect(selection.value).toBe('24.08.2020');
 
     comp.openCalendar();
 
     fixture.detectChanges();
-    let selector = getElement('.myDpSelector');
+    const selector = getElement('.myDpSelector');
     expect(selector).not.toBe(null);
 
     fixture.detectChanges();
-    let monthlabel = getElement('.myDpMonthYearText .myDpMonthBtn');
+    const monthlabel = getElement('.myDpMonthYearText .myDpMonthBtn');
     expect(monthlabel).not.toBe(null);
     expect(monthlabel.textContent).toBe('Aug');
 
     fixture.detectChanges();
-    let yearlabel = getElement('.myDpMonthYearText .myDpYearBtn');
+    const yearlabel = getElement('.myDpMonthYearText .myDpYearBtn');
     expect(yearlabel).not.toBe(null);
     expect(yearlabel.textContent).toBe('2020');
 
     fixture.detectChanges();
-    let selecteddate = getElement('.myDpSelectedDay');
+    const selecteddate = getElement('.myDpSelectedDay');
     expect(selecteddate).not.toBe(null);
     expect(selecteddate.textContent).toBe('24');
 
@@ -220,7 +220,7 @@ describe('AngularMyDatePickerComponent', () => {
     monthlabel.click();
 
     fixture.detectChanges();
-    let selectedmonth = getElement('.myDpSelectedMonth');
+    const selectedmonth = getElement('.myDpSelectedMonth');
     expect(selectedmonth).not.toBe(null);
     expect(selectedmonth.textContent).toBe('Aug');
 
@@ -228,7 +228,7 @@ describe('AngularMyDatePickerComponent', () => {
     yearlabel.click();
 
     fixture.detectChanges();
-    let selectedyear = getElement('.myDpSelectedYear');
+    const selectedyear = getElement('.myDpSelectedYear');
     expect(selectedyear).not.toBe(null);
     expect(selectedyear.textContent).toBe('2020');
 
@@ -236,7 +236,7 @@ describe('AngularMyDatePickerComponent', () => {
   });
 
   it('validate date range selection on calendar',() => {
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       dateRange: true,
       dateFormat: 'dd.mm.yyyy',
       showMonthNumber: false
@@ -248,34 +248,34 @@ describe('AngularMyDatePickerComponent', () => {
     comp.initDateModel({isRange: true, dateRange: {beginDate: {year: 2021, month: 9, day: 14}, endDate: {year: 2021, month: 9, day: 19}}});
 
     fixture.detectChanges();
-    let selection = getElement('.myDateInput');
+    const selection = getElement('.myDateInput');
     expect(selection.value).toBe('14.09.2021 - 19.09.2021');
 
     comp.openCalendar();
 
     fixture.detectChanges();
-    let selector = getElement('.myDpSelector');
+    const selector = getElement('.myDpSelector');
     expect(selector).not.toBe(null);
 
     fixture.detectChanges();
-    let monthlabel = getElement('.myDpMonthYearText .myDpMonthBtn');
+    const monthlabel = getElement('.myDpMonthYearText .myDpMonthBtn');
     expect(monthlabel).not.toBe(null);
     expect(monthlabel.textContent).toBe('Sep');
 
     fixture.detectChanges();
-    let yearlabel = getElement('.myDpMonthYearText .myDpYearBtn');
+    const yearlabel = getElement('.myDpMonthYearText .myDpYearBtn');
     expect(yearlabel).not.toBe(null);
     expect(yearlabel.textContent).toBe('2021');
 
     fixture.detectChanges();
-    let selecteddates = getElements('.myDpSelectedDay');
+    const selecteddates = getElements('.myDpSelectedDay');
     expect(selecteddates).not.toBe(null);
     expect(selecteddates.length).toBe(2);
     expect(selecteddates[0].textContent).toBe('14');
     expect(selecteddates[1].textContent).toBe('19');
 
     fixture.detectChanges();
-    let selectedrange = getElements('.myDpRangeColor');
+    const selectedrange = getElements('.myDpRangeColor');
     expect(selectedrange).not.toBe(null);
     expect(selectedrange.length).toBe(6);
 
@@ -283,7 +283,7 @@ describe('AngularMyDatePickerComponent', () => {
     monthlabel.click();
 
     fixture.detectChanges();
-    let selectedmonth = getElement('.myDpSelectedMonth');
+    const selectedmonth = getElement('.myDpSelectedMonth');
     expect(selectedmonth).not.toBe(null);
     expect(selectedmonth.textContent).toBe('Sep');
 
@@ -291,7 +291,7 @@ describe('AngularMyDatePickerComponent', () => {
     yearlabel.click();
 
     fixture.detectChanges();
-    let selectedyear = getElement('.myDpSelectedYear');
+    const selectedyear = getElement('.myDpSelectedYear');
     expect(selectedyear).not.toBe(null);
     expect(selectedyear.textContent).toBe('2021');
 
@@ -321,7 +321,7 @@ describe('AngularMyDatePickerComponent', () => {
   });
 
   it('test clearDate function', () => {
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       dateRange: false,
       dateFormat: 'dd.mm.yyyy'
     };
@@ -331,11 +331,11 @@ describe('AngularMyDatePickerComponent', () => {
     comp.openCalendar();
 
     fixture.detectChanges();
-    let selector = getElement('.myDpSelector');
+    const selector = getElement('.myDpSelector');
     expect(selector).not.toBe(null);
 
     fixture.detectChanges();
-    let dateCell = getElement('.d_0_0');
+    const dateCell = getElement('.d_0_0');
     expect(dateCell).not.toBe(null);
 
     dateCell.click();
@@ -357,7 +357,7 @@ describe('AngularMyDatePickerComponent', () => {
     comp.setDefaultMonth('2020/06');
     comp.openCalendar();
     fixture.detectChanges();
-    let selector = getElement('.myDpSelector');
+    const selector = getElement('.myDpSelector');
     expect(selector).not.toBe(null);
 
     fixture.detectChanges();
@@ -365,7 +365,7 @@ describe('AngularMyDatePickerComponent', () => {
     expect(monthlabel).not.toBe(null);
     expect(monthlabel.textContent).toBe('Jun');
 
-    let yearlabel = getElement('.myDpMonthYearText .myDpYearBtn');
+    const yearlabel = getElement('.myDpMonthYearText .myDpYearBtn');
     expect(yearlabel).not.toBe(null);
     expect(yearlabel.textContent).toBe('2020');
 
@@ -392,21 +392,21 @@ describe('AngularMyDatePickerComponent', () => {
     comp.openCalendar();
 
     fixture.detectChanges();
-    let dateCell = getElement('.d_0_0');
+    const dateCell = getElement('.d_0_0');
     expect(dateCell).not.toBe(null);
 
     fixture.detectChanges();
     comp.headerAction(HeaderAction.MonthBtnClick);
 
     fixture.detectChanges();
-    let monthCell = getElement('.m_0_0');
+    const monthCell = getElement('.m_0_0');
     expect(monthCell).not.toBe(null);
 
     fixture.detectChanges();
     comp.headerAction(HeaderAction.YearBtnClick);
 
     fixture.detectChanges();
-    let yearCell = getElement('.y_0_0');
+    const yearCell = getElement('.y_0_0');
     expect(yearCell).not.toBe(null);
 
     comp.closeCalendar();
@@ -434,12 +434,12 @@ describe('AngularMyDatePickerComponent', () => {
     comp.setDefaultMonth('2019/05');
     comp.openCalendar();
     fixture.detectChanges();
-    let date = getElement('.d_0_0');
+    const date = getElement('.d_0_0');
     expect(date).not.toBe(null);
 
     fixture.detectChanges();
     date.click();
-    let selector = getElement('.myDpSelector');
+    const selector = getElement('.myDpSelector');
     expect(selector).toBe(null);
 
     fixture.detectChanges();
@@ -453,7 +453,7 @@ describe('AngularMyDatePickerComponent', () => {
   });
 
   it('select previous month', () => {
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       monthLabels: {1: "1", 2: "2", 3: "3", 4: "4", 5: "5", 6: "6", 7: "7", 8: "8", 9: "9", 10: "10", 11: "11", 12: "12"}
     };
 
@@ -462,13 +462,13 @@ describe('AngularMyDatePickerComponent', () => {
 
     comp.openCalendar();
 
-    let prevmonth = getElement('.myDpPrevBtn .myDpHeaderBtn');
+    const prevmonth = getElement('.myDpPrevBtn .myDpHeaderBtn');
     expect(prevmonth).not.toBe(null);
 
     for(let i = 12; i > 0; i--) {
       fixture.detectChanges();
 
-      let monthlabel = getElement('.myDpMonthYearText .myDpMonthBtn');
+      const monthlabel = getElement('.myDpMonthYearText .myDpMonthBtn');
       expect(monthlabel).not.toBe(null);
       expect(monthlabel.textContent).toBe(String(i));
 
@@ -479,7 +479,7 @@ describe('AngularMyDatePickerComponent', () => {
   });
 
   it('select next month', () => {
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       monthLabels: {1: "1", 2: "2", 3: "3", 4: "4", 5: "5", 6: "6", 7: "7", 8: "8", 9: "9", 10: "10", 11: "11", 12: "12"}
     };
 
@@ -488,13 +488,13 @@ describe('AngularMyDatePickerComponent', () => {
 
     comp.openCalendar();
 
-    let nextmonth = getElement('.myDpNextBtn .myDpHeaderBtn');
+    const nextmonth = getElement('.myDpNextBtn .myDpHeaderBtn');
     expect(nextmonth).not.toBe(null);
 
     for(let i = 1; i <= 12; i++) {
       fixture.detectChanges();
 
-      let monthlabel = getElement('.myDpMonthYearText .myDpMonthBtn');
+      const monthlabel = getElement('.myDpMonthYearText .myDpMonthBtn');
       expect(monthlabel).not.toBe(null);
       expect(monthlabel.textContent).toBe(String(i));
 
@@ -509,18 +509,18 @@ describe('AngularMyDatePickerComponent', () => {
     comp.openCalendar();
 
     fixture.detectChanges();
-    let prevmonth = getElement('.myDpPrevBtn .myDpHeaderBtn');
+    const prevmonth = getElement('.myDpPrevBtn .myDpHeaderBtn');
     expect(prevmonth).not.toBe(null);
 
     prevmonth.click();
 
     fixture.detectChanges();
-    let monthlabel = getElement('.myDpMonthYearText .myDpMonthBtn');
+    const monthlabel = getElement('.myDpMonthYearText .myDpMonthBtn');
     expect(monthlabel).not.toBe(null);
     expect(monthlabel.textContent).toBe('Dec');
 
     fixture.detectChanges();
-    let yearlabel = getElement('.myDpMonthYearText .myDpYearBtn');
+    const yearlabel = getElement('.myDpMonthYearText .myDpYearBtn');
     expect(yearlabel).not.toBe(null);
     expect(yearlabel.textContent).toBe('2015');
 
@@ -533,18 +533,18 @@ describe('AngularMyDatePickerComponent', () => {
     comp.openCalendar();
 
     fixture.detectChanges();
-    let nextmonth = getElement('.myDpNextBtn .myDpHeaderBtn');
+    const nextmonth = getElement('.myDpNextBtn .myDpHeaderBtn');
     expect(nextmonth).not.toBe(null);
 
     nextmonth.click();
 
     fixture.detectChanges();
-    let monthlabel = getElement('.myDpMonthYearText .myDpMonthBtn');
+    const monthlabel = getElement('.myDpMonthYearText .myDpMonthBtn');
     expect(monthlabel).not.toBe(null);
     expect(monthlabel.textContent).toBe('Jan');
 
     fixture.detectChanges();
-    let yearlabel = getElement('.myDpMonthYearText .myDpYearBtn');
+    const yearlabel = getElement('.myDpMonthYearText .myDpYearBtn');
     expect(yearlabel).not.toBe(null);
     expect(yearlabel.textContent).toBe('2017');
 
@@ -552,7 +552,7 @@ describe('AngularMyDatePickerComponent', () => {
   });
 
   it('edit date in input box', () => {
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       dateRange: false,
       dateFormat: 'dd mmm yyyy'
     };
@@ -586,7 +586,7 @@ describe('AngularMyDatePickerComponent', () => {
   });
 
   it('isDateValid() call', () => {
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       dateRange: false,
       dateFormat: 'dd mmm yyyy'
     };
@@ -594,7 +594,7 @@ describe('AngularMyDatePickerComponent', () => {
     comp.parseOptions(opts);
 
     fixture.detectChanges();
-    let selection = getElement('.myDateInput');
+    const selection = getElement('.myDateInput');
 
     selection.value = '12 Feb 2017';
     selection.dispatchEvent(new Event('blur'));
@@ -617,25 +617,25 @@ describe('AngularMyDatePickerComponent', () => {
     comp.openCalendar();
 
     fixture.detectChanges();
-    let nextmonth = getElement('.myDpNextBtn .myDpHeaderBtn');
+    const nextmonth = getElement('.myDpNextBtn .myDpHeaderBtn');
     expect(nextmonth).not.toBe(null);
 
     fixture.detectChanges();
-    let monthlabel = getElement('.myDpMonthYearText .myDpMonthBtn');
+    const monthlabel = getElement('.myDpMonthYearText .myDpMonthBtn');
     expect(monthlabel).not.toBe(null);
     expect(monthlabel.textContent.trim()).toBe('Jan');
 
     fixture.detectChanges();
-    let yearlabel = getElement('.myDpMonthYearText .myDpYearBtn');
+    const yearlabel = getElement('.myDpMonthYearText .myDpYearBtn');
     expect(yearlabel).not.toBe(null);
     expect(yearlabel.textContent.trim()).toBe('2016');
 
-    let beginDate: Array<string> = ['28', '1', '29', '28', '25', '30', '27', '1', '29', '26', '31', '28'];
-    let endDate: Array<string> = ['7', '13', '10', '8', '5', '10', '7', '11', '9', '6', '11', '8'];
+    const beginDate: Array<string> = ['28', '1', '29', '28', '25', '30', '27', '1', '29', '26', '31', '28'];
+    const endDate: Array<string> = ['7', '13', '10', '8', '5', '10', '7', '11', '9', '6', '11', '8'];
 
     for(let i = 0; i < 12; i++) {
       fixture.detectChanges();
-      let currmonth = getElements('.myDpDaycell');
+      const currmonth = getElements('.myDpDaycell');
       expect(currmonth).not.toBe(null);
       expect(currmonth.length).toBe(42);
 
@@ -657,25 +657,25 @@ describe('AngularMyDatePickerComponent', () => {
     comp.openCalendar();
 
     fixture.detectChanges();
-    let prevmonth = getElement('.myDpPrevBtn .myDpHeaderBtn');
+    const prevmonth = getElement('.myDpPrevBtn .myDpHeaderBtn');
     expect(prevmonth).not.toBe(null);
 
     fixture.detectChanges();
-    let monthlabel = getElement('.myDpMonthYearText .myDpMonthBtn');
+    const monthlabel = getElement('.myDpMonthYearText .myDpMonthBtn');
     expect(monthlabel).not.toBe(null);
     expect(monthlabel.textContent.trim()).toBe('Dec');
 
     fixture.detectChanges();
-    let yearlabel = getElement('.myDpMonthYearText .myDpYearBtn');
+    const yearlabel = getElement('.myDpMonthYearText .myDpYearBtn');
     expect(yearlabel).not.toBe(null);
     expect(yearlabel.textContent.trim()).toBe('2016');
 
-    let beginDate: Array<string> = ['28', '1', '29', '28', '25', '30', '27', '1', '29', '26', '31', '28'];
-    let endDate: Array<string> = ['7', '13', '10', '8', '5', '10', '7', '11', '9', '6', '11', '8'];
+    const beginDate: Array<string> = ['28', '1', '29', '28', '25', '30', '27', '1', '29', '26', '31', '28'];
+    const endDate: Array<string> = ['7', '13', '10', '8', '5', '10', '7', '11', '9', '6', '11', '8'];
 
     for(let i = 11; i > 0; i--) {
       fixture.detectChanges();
-      let currmonth = getElements('.myDpDaycell');
+      const currmonth = getElements('.myDpDaycell');
       expect(currmonth).not.toBe(null);
       expect(currmonth.length).toBe(42);
 
@@ -694,7 +694,7 @@ describe('AngularMyDatePickerComponent', () => {
   it('day view move focus', () => {
     comp.setDefaultMonth('2019/07');
 
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       dateFormat: 'dd.mm.yyyy'
     };
 
@@ -725,7 +725,7 @@ describe('AngularMyDatePickerComponent', () => {
     daycell.dispatchEvent(enterEvent);
 
     fixture.detectChanges();
-    let input = getElement('.myDateInput');
+    const input = getElement('.myDateInput');
     expect(input.value).toBe('02.07.2019');
 
     comp.closeCalendar();
@@ -734,7 +734,7 @@ describe('AngularMyDatePickerComponent', () => {
   it('month view move focus', () => {
     comp.setDefaultMonth('2019/07');
 
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       dateFormat: 'dd.mm.yyyy'
     };
 
@@ -743,7 +743,7 @@ describe('AngularMyDatePickerComponent', () => {
     comp.openCalendar();
 
     fixture.detectChanges();
-    let monthbtn = getElement('.myDpMonthBtn');
+    const monthbtn = getElement('.myDpMonthBtn');
     expect(monthbtn).not.toBe(null);
     monthbtn.click();
 
@@ -770,12 +770,12 @@ describe('AngularMyDatePickerComponent', () => {
     monthcell.dispatchEvent(enterEvent);
 
     fixture.detectChanges();
-    let daycell = getElement('.d_0_0');
+    const daycell = getElement('.d_0_0');
     expect(daycell).not.toBe(null);
     daycell.click();
 
     fixture.detectChanges();
-    let input = getElement('.myDateInput');
+    const input = getElement('.myDateInput');
     expect(input).not.toBe(null);
     expect(input.value).toBe('28.01.2019');
 
@@ -785,7 +785,7 @@ describe('AngularMyDatePickerComponent', () => {
   it('year view move focus', () => {
     comp.setDefaultMonth('2019/07');
 
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       dateFormat: 'dd.mm.yyyy'
     };
 
@@ -794,7 +794,7 @@ describe('AngularMyDatePickerComponent', () => {
     comp.openCalendar();
 
     fixture.detectChanges();
-    let yearbtn = getElement('.myDpYearBtn');
+    const yearbtn = getElement('.myDpYearBtn');
     expect(yearbtn).not.toBe(null);
     yearbtn.click();
 
@@ -821,12 +821,12 @@ describe('AngularMyDatePickerComponent', () => {
     yearcell.dispatchEvent(enterEvent);
 
     fixture.detectChanges();
-    let daycell = getElement('.d_0_0');
+    const daycell = getElement('.d_0_0');
     expect(daycell).not.toBe(null);
     daycell.click();
 
     fixture.detectChanges();
-    let input = getElement('.myDateInput');
+    const input = getElement('.myDateInput');
     expect(input).not.toBe(null);
     expect(input.value).toBe('30.06.2008');
 
@@ -836,14 +836,14 @@ describe('AngularMyDatePickerComponent', () => {
   it('input keyup event', () => {
     comp.setDefaultMonth('2019/07');
 
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       dateRange: false
     };
 
     comp.parseOptions(opts);
 
     fixture.detectChanges();
-    let input = getElement('.myDateInput');
+    const input = getElement('.myDateInput');
     expect(input).not.toBe(null);
 
     input.click();
@@ -876,7 +876,7 @@ describe('AngularMyDatePickerComponent', () => {
   it('day view cell mouse enter and leave', () => {
     comp.setDefaultMonth('2019/07');
 
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       dateRange: true,
       dateFormat: 'dd.mm.yyyy'
     };
@@ -928,7 +928,7 @@ describe('AngularMyDatePickerComponent', () => {
 
   // options
   it('options - dateRange (true/false)', () => {
-    let options: IMyOptions = {
+    const options: IMyOptions = {
       dateRange: true,
       dateFormat: 'dd.mm.yyyy'
     };
@@ -979,7 +979,7 @@ describe('AngularMyDatePickerComponent', () => {
   });
 
   it('options - inline', () => {
-    let options: IMyOptions = {
+    const options: IMyOptions = {
       inline: true,
       dateFormat: 'dd.mm.yyyy'
     };
@@ -988,17 +988,17 @@ describe('AngularMyDatePickerComponent', () => {
     comp.parseOptions(options);
 
     fixture.detectChanges();
-    let selector = getElement('.myDpSelector');
+    const selector = getElement('.myDpSelector');
     expect(selector).not.toBe(null);
 
-    let date = getElement('.d_0_0');
+    const date = getElement('.d_0_0');
     expect(date).not.toBe(null);
 
     comp.setInputType('text');
   });
 
   it('options - dayLabels', () => {
-    let options: IMyOptions = {dayLabels:  {su: '1', mo: '2', tu: '3', we: '4', th: '5', fr: '6', sa: '7'}, firstDayOfWeek: 'su'};
+    const options: IMyOptions = {dayLabels:  {su: '1', mo: '2', tu: '3', we: '4', th: '5', fr: '6', sa: '7'}, firstDayOfWeek: 'su'};
 
     comp.setDefaultMonth('2019/05');
     comp.parseOptions(options);
@@ -1006,11 +1006,11 @@ describe('AngularMyDatePickerComponent', () => {
     comp.openCalendar();
 
     fixture.detectChanges();
-    let ths = getElements('.myDpWeekDayTitle');
+    const ths = getElements('.myDpWeekDayTitle');
     expect(ths.length).toBe(7);
 
     for(let i = 0; i < ths.length; i++) {
-      let el = ths[i];
+      const el = ths[i];
       expect(parseInt(el.textContent.trim())).toBe(i + 1);
     }
 
@@ -1018,7 +1018,7 @@ describe('AngularMyDatePickerComponent', () => {
   });
 
   it('options - monthLabels', () => {
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       monthLabels: {1: "1", 2: "2", 3: "3", 4: "4", 5: "5", 6: "6", 7: "7", 8: "8", 9: "9", 10: "10", 11: "11", 12: "12"}
     };
 
@@ -1027,13 +1027,13 @@ describe('AngularMyDatePickerComponent', () => {
 
     comp.openCalendar();
 
-    let nextmonth = getElement('.myDpNextBtn .myDpHeaderBtn');
+    const nextmonth = getElement('.myDpNextBtn .myDpHeaderBtn');
     expect(nextmonth).not.toBe(null);
 
     for(let i = 1; i <= 12; i++) {
       fixture.detectChanges();
 
-      let monthlabel = getElement('.myDpMonthYearText .myDpMonthBtn');
+      const monthlabel = getElement('.myDpMonthYearText .myDpMonthBtn');
       expect(monthlabel).not.toBe(null);
       expect(monthlabel.textContent).toBe(String(i));
 
@@ -1063,7 +1063,7 @@ describe('AngularMyDatePickerComponent', () => {
 
 
     // dd.mm.yyyy
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       dateFormat: 'dd.mm.yyyy'
     };
 
@@ -1109,7 +1109,7 @@ describe('AngularMyDatePickerComponent', () => {
     // default
     comp.setDefaultMonth('2019/06');
 
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       defaultView: DefaultView.Month
     };
 
@@ -1194,7 +1194,7 @@ describe('AngularMyDatePickerComponent', () => {
     comp.closeCalendar();
 
 
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       firstDayOfWeek: 'su'
     };
 
@@ -1235,7 +1235,7 @@ describe('AngularMyDatePickerComponent', () => {
   it('options - sunHighlight', () => {
     comp.setDefaultMonth('2019/01');
 
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       sunHighlight: true
     };
 
@@ -1267,7 +1267,7 @@ describe('AngularMyDatePickerComponent', () => {
   it('options - satHighlight', () => {
     comp.setDefaultMonth('2019/01');
 
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       sunHighlight: false,
       satHighlight: true
     };
@@ -1300,7 +1300,7 @@ describe('AngularMyDatePickerComponent', () => {
   it('options - highlightDates', () => {
     comp.setDefaultMonth('2019/01');
 
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       sunHighlight: false,
       satHighlight: false,
       highlightDates: [{year: 2019, month: 1, day: 10}, {year: 2019, month: 1, day: 12}, {year: 2019, month: 1, day: 13}]
@@ -1332,7 +1332,7 @@ describe('AngularMyDatePickerComponent', () => {
   });
 
   it('options - markCurrentDay', () => {
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       markCurrentDay: true
     };
 
@@ -1360,7 +1360,7 @@ describe('AngularMyDatePickerComponent', () => {
   });
 
   it('options - markCurrentMonth', () => {
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       markCurrentMonth: true
     };
 
@@ -1368,18 +1368,18 @@ describe('AngularMyDatePickerComponent', () => {
     comp.openCalendar();
 
     fixture.detectChanges();
-    let monthlabel = getElement('.myDpMonthYearText .myDpMonthBtn');
+    const monthlabel = getElement('.myDpMonthYearText .myDpMonthBtn');
     monthlabel.click();
 
     fixture.detectChanges();
-    let markcurrmonth = getElement('.myDpMarkCurrMonth');
+    const markcurrmonth = getElement('.myDpMarkCurrMonth');
     expect(markcurrmonth).not.toBe(null);
 
     comp.closeCalendar();
   });
 
   it('options - markCurrentYear', () => {
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       markCurrentYear: true
     };
 
@@ -1387,11 +1387,11 @@ describe('AngularMyDatePickerComponent', () => {
     comp.openCalendar();
 
     fixture.detectChanges();
-    let yearlabel = getElement('.myDpMonthYearText .myDpYearBtn');
+    const yearlabel = getElement('.myDpMonthYearText .myDpYearBtn');
     yearlabel.click();
 
     fixture.detectChanges();
-    let markcurryear = getElement('.myDpMarkCurrYear');
+    const markcurryear = getElement('.myDpMarkCurrYear');
     expect(markcurryear).not.toBe(null);
 
     comp.closeCalendar();
@@ -1400,7 +1400,7 @@ describe('AngularMyDatePickerComponent', () => {
   it('options - monthSelector', () => {
     comp.setDefaultMonth('2019/05');
 
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       monthSelector: true,
       showMonthNumber: false
     };
@@ -1410,7 +1410,7 @@ describe('AngularMyDatePickerComponent', () => {
     comp.openCalendar();
 
     fixture.detectChanges();
-    let montlabel = getElement('.myDpMonthYearText .myDpMonthBtn');
+    const montlabel = getElement('.myDpMonthYearText .myDpMonthBtn');
     expect(montlabel).not.toBe(null);
     montlabel.click();
 
@@ -1419,7 +1419,7 @@ describe('AngularMyDatePickerComponent', () => {
     expect(monthtable).not.toBe(null);
 
     fixture.detectChanges();
-    let monthcell = getElements('.myDpMonthcell');
+    const monthcell = getElements('.myDpMonthcell');
     expect(monthcell).not.toBe(null);
     expect(monthcell.length).toBe(12);
 
@@ -1430,7 +1430,7 @@ describe('AngularMyDatePickerComponent', () => {
     expect(monthcell[11].textContent.trim()).toBe('Dec');
 
     fixture.detectChanges();
-    let selectedmonth = getElement('.myDpSelectedMonth');
+    const selectedmonth = getElement('.myDpSelectedMonth');
     expect(selectedmonth).not.toBe(null);
     expect(selectedmonth.textContent.trim()).toBe('May');
     selectedmonth.click();
@@ -1445,7 +1445,7 @@ describe('AngularMyDatePickerComponent', () => {
   it('options - yearSelector', () => {
     comp.setDefaultMonth('2019/05');
 
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       yearSelector: true
     };
 
@@ -1454,7 +1454,7 @@ describe('AngularMyDatePickerComponent', () => {
     comp.openCalendar();
 
     fixture.detectChanges();
-    let yearlabel = getElement('.myDpMonthYearText .myDpYearBtn');
+    const yearlabel = getElement('.myDpMonthYearText .myDpYearBtn');
     expect(yearlabel).not.toBe(null);
     yearlabel.click();
 
@@ -1463,7 +1463,7 @@ describe('AngularMyDatePickerComponent', () => {
     expect(yeartable).not.toBe(null);
 
     fixture.detectChanges();
-    let yearcell = getElements('.myDpYearcell');
+    const yearcell = getElements('.myDpYearcell');
     expect(yearcell).not.toBe(null);
     expect(yearcell.length).toBe(25);
 
@@ -1474,7 +1474,7 @@ describe('AngularMyDatePickerComponent', () => {
     expect(yearcell[24].textContent.trim()).toBe('2031');
 
     fixture.detectChanges();
-    let selectedyear = getElement('.myDpSelectedYear');
+    const selectedyear = getElement('.myDpSelectedYear');
     expect(selectedyear).not.toBe(null);
     expect(selectedyear.textContent.trim()).toBe('2019');
 
@@ -1490,7 +1490,7 @@ describe('AngularMyDatePickerComponent', () => {
   it('options - disableHeaderButtons', () => {
     comp.setDefaultMonth('2016/05');
 
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       disableHeaderButtons: true,
       disableUntil: {year: 2016, month: 4, day: 10}
     };
@@ -1504,7 +1504,7 @@ describe('AngularMyDatePickerComponent', () => {
     expect(montlabel.textContent).toBe('May');
 
     fixture.detectChanges();
-    let prevmonth = getElement('.myDpPrevBtn .myDpHeaderBtn');
+    const prevmonth = getElement('.myDpPrevBtn .myDpHeaderBtn');
     expect(prevmonth).not.toBe(null);
     prevmonth.click();
 
@@ -1538,7 +1538,7 @@ describe('AngularMyDatePickerComponent', () => {
     expect(montlabel.textContent).toBe('May');
 
     fixture.detectChanges();
-    let nextmonth = getElement('.myDpNextBtn .myDpHeaderBtn');
+    const nextmonth = getElement('.myDpNextBtn .myDpHeaderBtn');
     expect(nextmonth).not.toBe(null);
     nextmonth.click();
 
@@ -1565,7 +1565,7 @@ describe('AngularMyDatePickerComponent', () => {
   it('options - showWeekNmbers', () => {
     comp.setDefaultMonth('2019/05');
 
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       showWeekNumbers: true
     };
 
@@ -1573,7 +1573,7 @@ describe('AngularMyDatePickerComponent', () => {
     comp.openCalendar();
 
     fixture.detectChanges();
-    let weekdaytitleweeknbr = getElement('.myDpWeekDayTitleWeekNbr');
+    const weekdaytitleweeknbr = getElement('.myDpWeekDayTitleWeekNbr');
     expect(weekdaytitleweeknbr).not.toBe(null);
 
     fixture.detectChanges();
@@ -1588,7 +1588,7 @@ describe('AngularMyDatePickerComponent', () => {
     expect(daycellweeknbr[5].textContent.trim()).toBe('23');
 
     fixture.detectChanges();
-    let nextmonth = getElement('.myDpNextBtn .myDpHeaderBtn');
+    const nextmonth = getElement('.myDpNextBtn .myDpHeaderBtn');
     expect(nextmonth).not.toBe(null);
     nextmonth.click();
 
@@ -1626,7 +1626,7 @@ describe('AngularMyDatePickerComponent', () => {
   it('options - selectorHeight', () => {
     comp.setDefaultMonth('2019/05');
 
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       selectorHeight: '333px'
     };
 
@@ -1634,7 +1634,7 @@ describe('AngularMyDatePickerComponent', () => {
     comp.openCalendar();
 
     fixture.detectChanges();
-    let selector = getElement('.myDpSelector');
+    const selector = getElement('.myDpSelector');
     expect(selector).not.toBe(null);
     expect(selector.style['height']).toBe('333px');
 
@@ -1644,7 +1644,7 @@ describe('AngularMyDatePickerComponent', () => {
   it('options - selectorWidth', () => {
     comp.setDefaultMonth('2019/05');
 
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       selectorWidth: '333px'
     };
 
@@ -1652,7 +1652,7 @@ describe('AngularMyDatePickerComponent', () => {
     comp.openCalendar();
 
     fixture.detectChanges();
-    let selector = getElement('.myDpSelector');
+    const selector = getElement('.myDpSelector');
     expect(selector).not.toBe(null);
     expect(selector.style['width']).toBe('333px');
 
@@ -1661,7 +1661,7 @@ describe('AngularMyDatePickerComponent', () => {
 
   it('options - disableUntil', () => {
     comp.setDefaultMonth('2017/01');
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       disableUntil: {year: 2017, month: 1, day: 26},
       disableHeaderButtons: false
     };
@@ -1675,7 +1675,7 @@ describe('AngularMyDatePickerComponent', () => {
     expect(disabled.length).toBe(32);
 
     fixture.detectChanges();
-    let prevmonth = getElement('.myDpPrevBtn .myDpHeaderBtn');
+    const prevmonth = getElement('.myDpPrevBtn .myDpHeaderBtn');
     expect(prevmonth).not.toBe(null);
 
     prevmonth.click();
@@ -1690,7 +1690,7 @@ describe('AngularMyDatePickerComponent', () => {
 
   it('options - disableSince', () => {
     comp.setDefaultMonth('2017/01');
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       disableSince: {year: 2017, month: 1, day: 12},
       disableHeaderButtons: false
     };
@@ -1704,7 +1704,7 @@ describe('AngularMyDatePickerComponent', () => {
     expect(disabled.length).toBe(25);
 
     fixture.detectChanges();
-    let nextmonth = getElement('.myDpNextBtn .myDpHeaderBtn');
+    const nextmonth = getElement('.myDpNextBtn .myDpHeaderBtn');
     expect(nextmonth).not.toBe(null);
 
     nextmonth.click();
@@ -1719,7 +1719,7 @@ describe('AngularMyDatePickerComponent', () => {
 
   it('options - disableDates', () => {
     comp.setDefaultMonth('2017/01');
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       disableDates: [{year: 2017, month: 1, day: 12}, {year: 2017, month: 1, day: 14}]
     };
 
@@ -1727,12 +1727,12 @@ describe('AngularMyDatePickerComponent', () => {
     comp.openCalendar();
 
     fixture.detectChanges();
-    let disabled = getElements('.myDpDisabled');
+    const disabled = getElements('.myDpDisabled');
     expect(disabled).not.toBe(null);
     expect(disabled.length).toBe(2);
 
     fixture.detectChanges();
-    let daycell = getElements('.myDpDaycell');
+    const daycell = getElements('.myDpDaycell');
     expect(daycell).not.toBe(null);
     expect(daycell.length).toBe(42);
 
@@ -1761,7 +1761,7 @@ describe('AngularMyDatePickerComponent', () => {
 
   it('options - disableDateRanges', () => {
     comp.setDefaultMonth('2019/10');
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       disableDateRanges: [
         {begin: {year: 2019, month: 10, day: 5}, end: {year: 2019, month: 10, day: 7}},
         {begin: {year: 2019, month: 10, day: 10}, end: {year: 2019, month: 10, day: 12}}
@@ -1772,7 +1772,7 @@ describe('AngularMyDatePickerComponent', () => {
     comp.openCalendar();
 
     fixture.detectChanges();
-    let disabled = getElements('.myDpDisabled');
+    const disabled = getElements('.myDpDisabled');
     expect(disabled).not.toBe(null);
     expect(disabled.length).toBe(6);
 
@@ -1789,7 +1789,7 @@ describe('AngularMyDatePickerComponent', () => {
 
   it('options - disableWeekends', () => {
     comp.setDefaultMonth('2019/10');
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       firstDayOfWeek: 'mo',
       disableWeekends: true
     };
@@ -1798,25 +1798,25 @@ describe('AngularMyDatePickerComponent', () => {
     comp.openCalendar();
 
     fixture.detectChanges();
-    let disabled = getElements('.myDpDisabled');
+    const disabled = getElements('.myDpDisabled');
     expect(disabled).not.toBe(null);
     expect(disabled.length).toBe(12);
 
-    let firstDisabled = disabled[0];
+    const firstDisabled = disabled[0];
     expect(firstDisabled.textContent.trim()).toBe('5');
 
-    let secondDisabled = disabled[1];
+    const secondDisabled = disabled[1];
     expect(secondDisabled.textContent.trim()).toBe('6');
 
 
-    let thirdDisabled = disabled[2];
+    const thirdDisabled = disabled[2];
     expect(thirdDisabled.textContent.trim()).toBe('12');
 
-    let fourthDisabled = disabled[3];
+    const fourthDisabled = disabled[3];
     expect(fourthDisabled.textContent.trim()).toBe('13');
 
 
-    let lastDisabled = disabled[disabled.length - 1];
+    const lastDisabled = disabled[disabled.length - 1];
     expect(lastDisabled.textContent.trim()).toBe('10');
 
     comp.closeCalendar();
@@ -1824,7 +1824,7 @@ describe('AngularMyDatePickerComponent', () => {
 
   it('options - disableWeekdays', () => {
     comp.setDefaultMonth('2018/3');
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       firstDayOfWeek: 'su',
       disableWeekdays: ['mo']
     };
@@ -1833,25 +1833,25 @@ describe('AngularMyDatePickerComponent', () => {
     comp.openCalendar();
 
     fixture.detectChanges();
-    let disabled = getElements('.myDpDisabled');
+    const disabled = getElements('.myDpDisabled');
     expect(disabled).not.toBe(null);
     expect(disabled.length).toBe(6);
 
-    let firstDisabled = disabled[0];
+    const firstDisabled = disabled[0];
     expect(firstDisabled.textContent.trim()).toBe('26');
 
-    let secondDisabled = disabled[1];
+    const secondDisabled = disabled[1];
     expect(secondDisabled.textContent.trim()).toBe('5');
 
 
-    let thirdDisabled = disabled[2];
+    const thirdDisabled = disabled[2];
     expect(thirdDisabled.textContent.trim()).toBe('12');
 
-    let fourthDisabled = disabled[3];
+    const fourthDisabled = disabled[3];
     expect(fourthDisabled.textContent.trim()).toBe('19');
 
 
-    let lastDisabled = disabled[4];
+    const lastDisabled = disabled[4];
     expect(lastDisabled.textContent.trim()).toBe('26');
 
     comp.closeCalendar();
@@ -1859,7 +1859,7 @@ describe('AngularMyDatePickerComponent', () => {
 
   it('options - enableDates', () => {
     comp.setDefaultMonth('2017/01');
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       disableUntil: {year: 2017, month: 1, day: 31},
       enableDates: [{year: 2017, month: 1, day: 14}, {year: 2017, month: 1, day: 15}],
       dateFormat: 'yyyy-mm-dd'
@@ -1869,19 +1869,19 @@ describe('AngularMyDatePickerComponent', () => {
     comp.openCalendar();
 
     fixture.detectChanges();
-    let disabled = getElements('.myDpDisabled');
+    const disabled = getElements('.myDpDisabled');
     expect(disabled).not.toBe(null);
     expect(disabled.length).toBe(35);
 
     fixture.detectChanges();
-    let daycell = getElements('.myDpDaycell');
+    const daycell = getElements('.myDpDaycell');
     expect(daycell).not.toBe(null);
     expect(daycell.length).toBe(42);
 
     daycell[19].click();
 
     fixture.detectChanges();
-    let selection = getElement('.myDateInput');
+    const selection = getElement('.myDateInput');
     expect(selection.value).toBe('2017-01-14');
 
     comp.closeCalendar();
@@ -1889,7 +1889,7 @@ describe('AngularMyDatePickerComponent', () => {
 
   it('options - markDates', () => {
     comp.setDefaultMonth('2017/01');
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       markDates: [{dates: [{year: 2017, month: 1, day: 14}, {year: 2017, month: 1, day: 15}], color: 'red'}]
     };
 
@@ -1919,7 +1919,7 @@ describe('AngularMyDatePickerComponent', () => {
 
   it('options - markWeekends', () => {
     comp.setDefaultMonth('2017/01');
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       markWeekends: {marked: true, color: 'blue'}
     };
 
@@ -1949,7 +1949,7 @@ describe('AngularMyDatePickerComponent', () => {
 
   it('options - alignSelectorRight', () => {
     comp.setDefaultMonth('2020/02');
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       alignSelectorRight: true
     };
 
@@ -1957,14 +1957,14 @@ describe('AngularMyDatePickerComponent', () => {
     comp.openCalendar();
 
     fixture.detectChanges();
-    let selector = getElement('.myDpSelector');
+    const selector = getElement('.myDpSelector');
     expect(selector).not.toBe(null);
-    let posSelector = selector.getBoundingClientRect();
+    const posSelector = selector.getBoundingClientRect();
 
     fixture.detectChanges();
-    let input = getElement('.myDateInput');
+    const input = getElement('.myDateInput');
     expect(input).not.toBe(null);
-    let posInput = input.getBoundingClientRect();
+    const posInput = input.getBoundingClientRect();
 
     expect(posSelector.right).toBe(posInput.width);
 
@@ -1973,7 +1973,7 @@ describe('AngularMyDatePickerComponent', () => {
 
   it('options - openSelectorTopOfInput', () => {
     comp.setDefaultMonth('2020/02');
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       openSelectorTopOfInput: true,
       appendSelectorToBody: true
     };
@@ -1982,9 +1982,9 @@ describe('AngularMyDatePickerComponent', () => {
     comp.openCalendar();
 
     fixture.detectChanges();
-    let selector = getElement('.myDpSelector');
+    const selector = getElement('.myDpSelector');
     expect(selector).not.toBe(null);
-    let posSelector = selector.getBoundingClientRect();
+    const posSelector = selector.getBoundingClientRect();
     //expect(posSelector.bottom).toBe(0);
 
     comp.closeCalendar();
@@ -1992,7 +1992,7 @@ describe('AngularMyDatePickerComponent', () => {
 
   it('options - closeSelectorOnDateSelect', () => {
     comp.setDefaultMonth('2020/05');
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       closeSelectorOnDateSelect: false
     };
 
@@ -2033,7 +2033,7 @@ describe('AngularMyDatePickerComponent', () => {
 
   it('options - minYear', () => {
     comp.setDefaultMonth('2018/01');
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       minYear: 2018
     };
 
@@ -2081,7 +2081,7 @@ describe('AngularMyDatePickerComponent', () => {
 
   it('options - maxYear', () => {
     comp.setDefaultMonth('2019/12');
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       maxYear: 2019
     };
 
@@ -2129,7 +2129,7 @@ describe('AngularMyDatePickerComponent', () => {
 
   it('options - showSelectorArrow', () => {
     comp.setDefaultMonth('2019/12');
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       showSelectorArrow: false
     };
 
@@ -2164,7 +2164,7 @@ describe('AngularMyDatePickerComponent', () => {
 
   it('options - appendSelectorToBody', () => {
     comp.setDefaultMonth('2019/12');
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       appendSelectorToBody: true
     };
 
@@ -2172,14 +2172,14 @@ describe('AngularMyDatePickerComponent', () => {
     comp.openCalendar();
 
     fixture.detectChanges();
-    let selector = getElement('.myDpSelector');
+    const selector = getElement('.myDpSelector');
     expect(selector).not.toBe(null);
 
     fixture.detectChanges();
-    let rootElem = getElement('lib-angular-mydatepicker-calendar');
+    const rootElem = getElement('lib-angular-mydatepicker-calendar');
     expect(rootElem).not.toBe(null);
 
-    let body = rootElem.parentElement.nodeName;
+    const body = rootElem.parentElement.nodeName;
     expect(body.toLowerCase).not.toBe('body');
 
     comp.closeCalendar();
@@ -2187,7 +2187,7 @@ describe('AngularMyDatePickerComponent', () => {
 
   it('options - dateRangeDatesDelimiter', () => {
     comp.setDefaultMonth('2019/05');
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       dateRange: true,
       dateRangeDatesDelimiter: ' * ',
       dateFormat: 'dd.mm.yyyy'
@@ -2197,7 +2197,7 @@ describe('AngularMyDatePickerComponent', () => {
     comp.openCalendar();
 
     fixture.detectChanges();
-    let selector = getElement('.myDpSelector');
+    const selector = getElement('.myDpSelector');
     expect(selector).not.toBe(null);
 
     comp.openCalendar();
@@ -2217,13 +2217,13 @@ describe('AngularMyDatePickerComponent', () => {
     date.click();
 
     fixture.detectChanges();
-    let input = getElement('.myDateInput');
+    const input = getElement('.myDateInput');
     expect(input.value).toBe('29.04.2019 * 30.04.2019');
   });
 
   it('options - showMonthNumber', () => {
     comp.setDefaultMonth('2019/12');
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       dateRange: false,
       dateFormat: 'dd.mm.yyyy',
       showMonthNumber: true
@@ -2255,7 +2255,7 @@ describe('AngularMyDatePickerComponent', () => {
     expect(monthsNbrs[11].textContent.trim()).toBe('12');
 
     fixture.detectChanges();
-    let prevMonth = getElement('.myDpIconLeftArrow');
+    const prevMonth = getElement('.myDpIconLeftArrow');
     expect(prevMonth).not.toBe(null);
 
     fixture.detectChanges();
@@ -2299,7 +2299,7 @@ describe('AngularMyDatePickerComponent', () => {
 
   it('options - showFooterToday and todayTxt', () => {
     comp.setDefaultMonth('2020/01');
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       dateRange: false,
       dateFormat: 'd.m.yyyy',
       todayTxt: "Today 123",
@@ -2313,7 +2313,7 @@ describe('AngularMyDatePickerComponent', () => {
     let selector = getElement('.myDpSelector');
     expect(selector).not.toBe(null);
 
-    let today = getTodayDate();
+    const today = getTodayDate();
 
     fixture.detectChanges();
     let footerBtn = getElement('.myDpFooterBtn');
@@ -2324,7 +2324,7 @@ describe('AngularMyDatePickerComponent', () => {
     footerBtn.click();
 
     fixture.detectChanges();
-    let input = getElement('.myDateInput');
+    const input = getElement('.myDateInput');
     
     expect(input.value).toBe(today);
 
@@ -2346,7 +2346,7 @@ describe('AngularMyDatePickerComponent', () => {
 
   it('options - calendarAnimation', () => {
     comp.setDefaultMonth('2019/11');
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       dateRange: false,
       dateFormat: 'dd.mm.yyyy',
       calendarAnimation: {in: CalAnimation.ScaleTop, out: CalAnimation.Rotate}
@@ -2360,7 +2360,7 @@ describe('AngularMyDatePickerComponent', () => {
     expect(animationElem).not.toBe(null);
 
     fixture.detectChanges();
-    let date = getElement('.d_0_0');
+    const date = getElement('.d_0_0');
     expect(date).not.toBe(null);
 
     fixture.detectChanges();
@@ -2371,13 +2371,13 @@ describe('AngularMyDatePickerComponent', () => {
     expect(animationElem).not.toBe(null);
 
     fixture.detectChanges();
-    let input = getElement('.myDateInput');
+    const input = getElement('.myDateInput');
     expect(input.value).toBe('28.10.2019');
   });
 
   it('options - viewChangeAnimation', () => {
     comp.setDefaultMonth('2019/11');
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       dateRange: false,
       dateFormat: 'dd.mm.yyyy',
       viewChangeAnimation: true
@@ -2448,7 +2448,7 @@ describe('AngularMyDatePickerComponent', () => {
   it('options - rtl', () => {
     comp.setDefaultMonth('2020/02');
 
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       dateRange: false,
       dateFormat: 'dd.mm.yyyy',
       rtl: true
@@ -2593,7 +2593,7 @@ describe('AngularMyDatePickerComponent', () => {
 
   it('options - stylesData', () => {
     comp.setDefaultMonth('2019/10');
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       stylesData: {selector: '', styles: ''}
     };
 
@@ -2651,7 +2651,7 @@ describe('AngularMyDatePickerComponent', () => {
 
   it('options - ariaLabelPrevMonth', () => {
     comp.setDefaultMonth('2019/10');
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       ariaLabelPrevMonth: 'aria-label prev month'
     };
 
@@ -2659,7 +2659,7 @@ describe('AngularMyDatePickerComponent', () => {
     comp.openCalendar();
 
     fixture.detectChanges();
-    let prevmonth = getElement('.myDpPrevBtn .myDpHeaderBtn');
+    const prevmonth = getElement('.myDpPrevBtn .myDpHeaderBtn');
     expect(prevmonth).not.toBe(null);
     expect(prevmonth.attributes['aria-label'].textContent).toBe(opts.ariaLabelPrevMonth);
 
@@ -2668,7 +2668,7 @@ describe('AngularMyDatePickerComponent', () => {
 
   it('options - ariaLabelNextMonth', () => {
     comp.setDefaultMonth('2019/10');
-    let opts: IMyOptions = {
+    const opts: IMyOptions = {
       ariaLabelNextMonth: 'aria-label next month'
     };
 
@@ -2676,7 +2676,7 @@ describe('AngularMyDatePickerComponent', () => {
     comp.openCalendar();
 
     fixture.detectChanges();
-    let nextmonth = getElement('.myDpNextBtn .myDpHeaderBtn');
+    const nextmonth = getElement('.myDpNextBtn .myDpHeaderBtn');
     expect(nextmonth).not.toBe(null);
     expect(nextmonth.attributes['aria-label'].textContent).toBe(opts.ariaLabelNextMonth);
 
@@ -2690,11 +2690,11 @@ describe('AngularMyDatePickerComponent', () => {
     comp.openCalendar();
 
     fixture.detectChanges();
-    let selector = getElement('.myDpSelector');
+    const selector = getElement('.myDpSelector');
     expect(selector).not.toBe(null);
 
     fixture.detectChanges();
-    let titles = getElements('.myDpWeekDayTitle');
+    const titles = getElements('.myDpWeekDayTitle');
     expect(titles).not.toBe(null);
     expect(titles.length).toBe(7);
 
@@ -2702,18 +2702,18 @@ describe('AngularMyDatePickerComponent', () => {
     expect(titles[6].textContent.trim()).toBe('日');
 
     fixture.detectChanges();
-    let highlight = getElements('.myDpHighlight');
+    const highlight = getElements('.myDpHighlight');
     expect(highlight).not.toBe(null);
     expect(highlight.length).toBe(0);
 
     fixture.detectChanges();
-    let monthlabel = getElement('.myDpMonthYearText .myDpMonthBtn');
+    const monthlabel = getElement('.myDpMonthYearText .myDpMonthBtn');
     expect(monthlabel).not.toBe(null);
 
     monthlabel.click();
 
     fixture.detectChanges();
-    let monthvalue = getElements('.myDpMonthValue');
+    const monthvalue = getElements('.myDpMonthValue');
     expect(monthvalue).not.toBe(null);
     expect(monthvalue.length).toBe(12);
 
@@ -2731,7 +2731,7 @@ describe('AngularMyDatePickerComponent', () => {
     firstcell.click();
 
     fixture.detectChanges();
-    let input = getElement('.myDateInput');
+    const input = getElement('.myDateInput');
     expect(input.value).toBe('2018.12.31');
   });
 

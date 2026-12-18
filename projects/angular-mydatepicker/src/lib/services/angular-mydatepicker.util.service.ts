@@ -37,7 +37,7 @@ export class UtilService {
     let month: number = 0;
     let day: number = 0;
 
-    for(let dv of dateValues) {
+    for(const dv of dateValues) {
       if (dv.format.indexOf(ORDINAL) != -1) {
         const dayNumber: number = parseInt(dv.value.replace(/\D/g, ''));
         const ordinalStr: string = dv.value.replace(/[0-9]/g, '');
@@ -118,7 +118,7 @@ export class UtilService {
       const dates: Array<string> = dateRangeStr.split(options.dateRangeDatesDelimiter);
       if (dates && dates.length === 2) {
         const [beginDate, endDate] = dates;
-        let {selectedValue} = validateOpts;
+        const {selectedValue} = validateOpts;
 
         if (selectedValue) {
           validateOpts.selectedValue = selectedValue.begin;
@@ -610,7 +610,7 @@ export class UtilService {
   }
 
   getKeyCodeFromEvent(event: any): number {
-    let key: any = event.key || event.keyCode || event.which;
+    const key: any = event.key || event.keyCode || event.which;
 
     if (this.checkKeyName(key, KeyName.enter) || key === KeyCode.enter) {
       return KeyCode.enter;

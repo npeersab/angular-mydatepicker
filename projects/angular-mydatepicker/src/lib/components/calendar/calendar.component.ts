@@ -464,7 +464,7 @@ export class CalendarComponent implements AfterViewInit, OnDestroy {
   }
 
   setDateViewMonth(isNext: boolean): void {
-    let change: number = isNext ? 1 : -1;
+    const change: number = isNext ? 1 : -1;
 
     const {year, monthNbr} = this.visibleMonth;
 
@@ -545,7 +545,7 @@ export class CalendarComponent implements AfterViewInit, OnDestroy {
 
     if (elem.getAttribute(TABINDEX) !== ZERO_STR) {
       // if the selected element is disabled move a focus to next/previous enabled element
-      let tdList: any = this.getCalendarElements();
+      const tdList: any = this.getCalendarElements();
       const idx: number = row * (colCount + 1) + col;
 
       let enabledElem: any = null;
