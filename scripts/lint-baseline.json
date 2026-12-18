@@ -1,0 +1,67 @@
+{
+  "generated": "2026-12-18",
+  "scope": "projects/angular-mydatepicker/src",
+  "total": 113,
+  "problems": {
+    "projects/angular-mydatepicker/src/lib/angular-mydatepicker.input.ts": {
+      "@typescript-eslint/no-explicit-any": 14,
+      "@typescript-eslint/no-unused-vars": 2,
+      "no-prototype-builtins": 3,
+      "no-useless-assignment": 7,
+      "prefer-const": 3
+    },
+    "projects/angular-mydatepicker/src/lib/components/calendar/calendar.component.ts": {
+      "@angular-eslint/prefer-on-push-component-change-detection": 1,
+      "@typescript-eslint/no-explicit-any": 20,
+      "no-useless-assignment": 3
+    },
+    "projects/angular-mydatepicker/src/lib/components/day-view/day-view.component.ts": {
+      "@angular-eslint/prefer-on-push-component-change-detection": 1,
+      "@typescript-eslint/no-explicit-any": 5,
+      "no-prototype-builtins": 5
+    },
+    "projects/angular-mydatepicker/src/lib/components/footer-bar/footer-bar.component.ts": {
+      "@angular-eslint/prefer-on-push-component-change-detection": 1,
+      "no-prototype-builtins": 1
+    },
+    "projects/angular-mydatepicker/src/lib/components/month-view/month-view.component.ts": {
+      "@angular-eslint/prefer-on-push-component-change-detection": 1,
+      "@typescript-eslint/no-explicit-any": 4,
+      "no-prototype-builtins": 2
+    },
+    "projects/angular-mydatepicker/src/lib/components/selection-bar/selection-bar.component.ts": {
+      "@angular-eslint/prefer-on-push-component-change-detection": 1,
+      "@typescript-eslint/no-explicit-any": 4,
+      "@typescript-eslint/no-unused-expressions": 2,
+      "no-prototype-builtins": 7
+    },
+    "projects/angular-mydatepicker/src/lib/components/year-view/year-view.component.ts": {
+      "@angular-eslint/prefer-on-push-component-change-detection": 1,
+      "@typescript-eslint/no-explicit-any": 4,
+      "no-prototype-builtins": 2
+    },
+    "projects/angular-mydatepicker/src/lib/directives/angular-mydatepicker-calendar.directive.ts": {
+      "@typescript-eslint/no-explicit-any": 1
+    },
+    "projects/angular-mydatepicker/src/lib/interfaces/my-options.interface.ts": {
+      "@typescript-eslint/no-empty-object-type": 1
+    },
+    "projects/angular-mydatepicker/src/lib/interfaces/my-validate-options.interface.ts": {
+      "@typescript-eslint/no-explicit-any": 1
+    },
+    "projects/angular-mydatepicker/src/lib/services/angular-mydatepicker.locale.service.ts": {
+      "no-prototype-builtins": 1
+    },
+    "projects/angular-mydatepicker/src/lib/services/angular-mydatepicker.util.service.ts": {
+      "@typescript-eslint/no-explicit-any": 7
+    },
+    "projects/angular-mydatepicker/src/lib/spec/angular-mydatepicker.component.spec.ts": {
+      "@angular-eslint/prefer-on-push-component-change-detection": 1,
+      "@typescript-eslint/no-explicit-any": 3,
+      "@typescript-eslint/no-unused-vars": 2
+    },
+    "projects/angular-mydatepicker/src/lib/spec/angular-mydatepicker.locale.service.spec.ts": {
+      "no-prototype-builtins": 2
+    }
+  }
+}
