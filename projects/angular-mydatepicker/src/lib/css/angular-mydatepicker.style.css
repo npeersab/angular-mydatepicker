@@ -254,22 +254,6 @@
   left: 86%;
 }
 
-.myDpSelectorArrow.myDpSelectorFlipped:after,
-.myDpSelectorArrow.myDpSelectorFlipped:before {
-  top: 100%;
-  bottom: auto;
-}
-
-.myDpSelectorArrow.myDpSelectorFlipped:after {
-  border-top-color: #FAFAFA;
-  border-bottom-color: rgba(250, 250, 250, 0);
-}
-
-.myDpSelectorArrow.myDpSelectorFlipped:before {
-  border-top-color: #CCC;
-  border-bottom-color: rgba(204, 204, 204, 0);
-}
-
 ::-ms-clear {
   display: none;
 }

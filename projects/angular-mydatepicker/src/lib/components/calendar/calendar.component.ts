@@ -64,7 +64,6 @@ export class CalendarComponent implements AfterViewInit, OnDestroy {
   closedByEsc: () => void;
   
   selectorPos: IMySelectorPosition = null;
-  selectorFlipped: boolean = false;
 
   prevViewDisabled: boolean = false;
   nextViewDisabled: boolean = false;
@@ -567,11 +566,7 @@ export class CalendarComponent implements AfterViewInit, OnDestroy {
   }
 
   focusToSelector(): void {
-    // preventScroll: focusing the popup must not scroll the page - that would move the input
-    // and the popup relative to the viewport before the directive's viewport correction runs
-    // (and is a page-jump UX bug in its own right). Browsers without preventScroll support
-    // degrade to the old scroll-into-view behavior.
-    this.selectorEl.nativeElement.focus({preventScroll: true});
+    this.selectorEl.nativeElement.focus();
   }
 
   getCalendarElements(): any {
